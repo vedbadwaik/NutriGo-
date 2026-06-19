@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Portal Login | Nutrigo India Animal Feed{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Centered layout */
+    .login-section {
+        background: linear-gradient(135deg, var(--bg-orange-light) 0%, rgba(255,255,255,1) 100%);
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 4rem 2rem;
+    }
+
+    .login-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        padding: 3.5rem 3rem;
+        width: 100%;
+        max-width: 440px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        text-align: center;
+    }
+
+    .login-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .login-title {
+        font-size: 1.8rem;
+        color: #1A3020;
+    }
+
+    .login-subtitle {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 1.25rem;
+        width: 100%;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-main);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        text-align: center;
+    }
+
+    .form-control {
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid rgba(46, 139, 87, 0.12);
+        border-radius: var(--radius-sm);
+        background: rgba(240, 243, 240, 0.4);
+        outline: none;
+        transition: var(--transition);
+        color: var(--text-main);
+        text-align: center;
+        width: 100%;
+        max-width: 320px;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-green);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.1);
+    }
+
+    .btn-login {
+        width: 100%;
+        max-width: 320px;
+        margin-top: 1rem;
+        align-self: center;
+    }
+
+    #login-form {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="login-section">
+    <div class="login-card reveal">
+        <div class="login-header">
+            <a href="/" class="logo-container" style="align-items: center; margin-bottom: 0.5rem;">
+                <span class="logo-text" style="font-size: 2.1rem;"><span class="logo-nutri">nutri</span><span class="logo-go">go</span></span>
+                <span class="logo-tagline">Admin leads portal</span>
+            </a>
+            <h2 class="login-title">Administrator Login</h2>
+            <p class="login-subtitle">Enter your admin credentials to access leads database.</p>
+        </div>
+
+        <form id="login-form" onsubmit="handleLogin(event)">
+            <!-- Email Input -->
+            <div class="form-group">
+                <label for="email" class="form-label">Admin Email</label>
+                <input type="email" id="email" name="email" class="form-control" placeholder="admin@nutrigo.com" required autocomplete="username">
+            </div>
+
+            <!-- Password Input -->
+            <div class="form-group">
+                <label for="password" class="form-label">Password</label>
+                <input type="password" id="password" name="password" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-orange btn-login" id="login-submit-btn">
+                <i data-lucide="log-in" style="width: 18px; height: 18px;"></i>
+                <span>Sign In</span>
+            </button>
+        </form>
+    </div>
+</div>
+
+<script>
+    async function handleLogin(event) {
+        event.preventDefault();
+        
+        const submitBtn = document.getElementById("login-submit-btn");
+        const originalBtnHtml = submitBtn.innerHTML;
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Checking credentials...</span>`;
+
+        const form = document.getElementById("login-form");
+        const formData = new FormData(form);
+
+        try {
+            const response = await fetch("/api/admin/login", {
+                method: "POST",
+                body: formData
+            });
+
+            const result = await response.json();
+
+            if (response.ok && result.success) {
+                // Store JWT token locally
+                localStorage.setItem("token", result.access_token);
+                localStorage.setItem("userRole", result.role);
+                localStorage.setItem("userName", result.name);
+                localStorage.setItem("userEmail", result.email);
+
+                showToast("Login successful! Redirecting...", "success");
+                setTimeout(() => {
+                    window.location.href = "/admin-dashboard";
+                }, 1000);
+            } else {
+                showToast(result.message || "Invalid Email or Password.", "error");
+            }
+        } catch (error) {
+            console.error("Login request error", error);
+            showToast("Server error. Please try again.", "error");
+        } finally {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+        }
+    }
+</script>
+{% endblock %}

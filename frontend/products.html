@@ -1,0 +1,503 @@
+{% extends "base.html" %}
+
+{% block title %}Nutrigo Products | Premium Poultry & Broiler Starter, Grower, Layer Feed{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Catalog Header styling */
+    .catalog-header {
+        background: linear-gradient(135deg, var(--bg-green-light) 0%, rgba(255,255,255,1) 100%);
+        padding: 5rem 2rem 3rem 2rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .catalog-controls {
+        max-width: 800px;
+        margin: 2.5rem auto 0 auto;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .search-box-wrapper {
+        position: relative;
+        width: 100%;
+    }
+
+    .search-input {
+        width: 100%;
+        padding: 1.1rem 1.5rem 1.1rem 3.25rem;
+        font-family: inherit;
+        font-size: 1.05rem;
+        border: 2px solid rgba(46, 139, 87, 0.12);
+        border-radius: 50px;
+        background: var(--white);
+        outline: none;
+        box-shadow: var(--shadow-sm);
+        transition: var(--transition);
+        color: var(--text-main);
+    }
+
+    .search-input:focus {
+        border-color: var(--primary-green);
+        box-shadow: 0 8px 30px rgba(46, 139, 87, 0.1);
+    }
+
+    .search-icon {
+        position: absolute;
+        left: 1.25rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--primary-green);
+        pointer-events: none;
+    }
+
+    /* Filter pills */
+    .filter-pills {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+
+    .filter-btn {
+        background: var(--white);
+        border: 1px solid rgba(46, 139, 87, 0.15);
+        padding: 0.65rem 1.5rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.925rem;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .filter-btn:hover {
+        background: var(--bg-green-light);
+        color: var(--primary-green);
+    }
+
+    .filter-btn.active {
+        background: var(--primary-green);
+        color: var(--white);
+        border-color: var(--primary-green);
+        box-shadow: 0 4px 14px rgba(46, 139, 87, 0.2);
+    }
+
+    /* Product Grid */
+    .products-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3rem;
+    }
+
+    .product-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        transition: var(--transition);
+    }
+
+    .product-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(46, 139, 87, 0.15);
+    }
+
+    .product-img-side {
+        background-color: #ECEFEA;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2rem;
+        overflow: hidden;
+        position: relative;
+    }
+
+    .product-img {
+        max-width: 100%;
+        max-height: 280px;
+        object-fit: contain;
+        transition: var(--transition);
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.04) rotate(1.5deg);
+    }
+
+    .product-content-side {
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .product-category-tag {
+        align-self: flex-start;
+        background: var(--bg-orange-light);
+        color: var(--primary-orange);
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        padding: 0.35rem 0.85rem;
+        border-radius: 4px;
+        letter-spacing: 0.5px;
+    }
+
+    .product-card:nth-child(even) .product-category-tag {
+        background: var(--bg-green-light);
+        color: var(--primary-green);
+    }
+
+    .product-name {
+        font-size: 1.6rem;
+        color: #1A3020;
+    }
+
+    .product-desc {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    .product-benefits-title {
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-main);
+        font-weight: 700;
+        margin-bottom: 0.25rem;
+    }
+
+    .product-benefits-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.6rem;
+    }
+
+    .product-benefit-item {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-size: 0.95rem;
+        color: var(--text-main);
+        font-weight: 500;
+    }
+
+    .product-benefit-item i {
+        color: var(--primary-green);
+        flex-shrink: 0;
+    }
+
+    .product-card:nth-child(even) .product-benefit-item i {
+        color: var(--primary-orange);
+    }
+
+    .btn-product-inquiry {
+        margin-top: auto;
+        width: 100%;
+    }
+
+    /* Empty catalog state */
+    .empty-state {
+        grid-column: 1 / -1;
+        text-align: center;
+        padding: 4rem 2rem;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.25rem;
+        color: var(--text-muted);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .products-grid {
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .product-card {
+            grid-template-columns: 1fr;
+        }
+        .product-img-side {
+            height: 240px;
+            padding: 1.5rem;
+        }
+        .product-content-side {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Catalog Header -->
+    <div class="catalog-header">
+        <div class="section-container" style="gap: 1rem;">
+            <span class="section-tag">Nutrigo Catalog</span>
+            <h1 class="section-title">Animal Nutrition Catalog</h1>
+            <p class="section-subtitle" style="margin: 0 auto; max-width: 600px;">
+                Explore our scientifically formulated feed products. Tap on any feed card to make an inquiry and get direct quotes for your farm.
+            </p>
+            
+            <div class="catalog-controls">
+                <div class="search-box-wrapper">
+                    <i data-lucide="search" class="search-icon" style="width: 20px; height: 20px;"></i>
+                    <input type="text" id="catalog-search" class="search-input" placeholder="Search product name or benefits..." onkeyup="filterProducts()">
+                </div>
+                
+                <div class="filter-pills">
+                    <button class="filter-btn active" onclick="setCategory('all', this)">All Feeds</button>
+                    <button class="filter-btn" onclick="setCategory('broiler', this)">Broiler Feed</button>
+                    <button class="filter-btn" onclick="setCategory('layer', this)">Layer Feed</button>
+                    <button class="filter-btn" onclick="setCategory('special', this)">Specialized Feed</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Products Catalog Grid Section -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="products-grid" id="products-grid">
+                <!-- Product 1 -->
+                <div class="product-card reveal" data-category="broiler">
+                    <div class="product-img-side">
+                        <!-- Renamed actual bag image -->
+                        <img src="/static/images/catalog-image-1.jpeg" alt="Broiler Starter Feed" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1548550022-cbfbe38555e4?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="product-content-side">
+                        <span class="product-category-tag">Broiler Feed</span>
+                        <h3 class="product-name">Broiler Starter Feed</h3>
+                        <p class="product-desc">Specifically formulated for baby chicks during their initial crucial growth stages. Provides the high energy levels needed to stimulate healthy organs.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 class="product-benefits-title">Key Benefits</h4>
+                            <ul class="product-benefits-list">
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>High Protein Formula (22%)</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Better Gut Immunity</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Accelerated Early Growth</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="/inquiry-page?product=Broiler+Starter+Feed" class="btn btn-orange btn-product-inquiry">
+                            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                            <span>Inquiry Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="product-card reveal" data-category="broiler" style="transition-delay: 100ms;">
+                    <div class="product-img-side">
+                        <img src="/static/images/catalog-image-2.jpeg" alt="Broiler Grower Feed" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="product-content-side">
+                        <span class="product-category-tag">Broiler Feed</span>
+                        <h3 class="product-name">Broiler Grower Feed</h3>
+                        <p class="product-desc">Delivers a balanced nutrition profile to support the active muscle and bone development phase of broiler chickens.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 class="product-benefits-title">Key Benefits</h4>
+                            <ul class="product-benefits-list">
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Better Feed Efficiency (FCR)</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Strong Frame Development</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Consistent Weight Gain</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="/inquiry-page?product=Broiler+Grower+Feed" class="btn btn-orange btn-product-inquiry">
+                            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                            <span>Inquiry Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="product-card reveal" data-category="broiler" style="transition-delay: 200ms;">
+                    <div class="product-img-side">
+                        <img src="/static/images/catalog-image-3.jpeg" alt="Broiler Finisher Feed" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1548550022-cbfbe38555e4?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="product-content-side">
+                        <span class="product-category-tag">Broiler Feed</span>
+                        <h3 class="product-name">Broiler Finisher Feed</h3>
+                        <p class="product-desc">Formulated to optimize maximum weight gain and meat quality shortly before market harvest, providing excellent FCR profits.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 class="product-benefits-title">Key Benefits</h4>
+                            <ul class="product-benefits-list">
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Maximum Feed Conversion Ratio</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Healthy Muscle Development</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Highly Cost Effective Yield</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="/inquiry-page?product=Broiler+Finisher+Feed" class="btn btn-orange btn-product-inquiry">
+                            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                            <span>Inquiry Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="product-card reveal" data-category="layer" style="transition-delay: 300ms;">
+                    <div class="product-img-side">
+                        <img src="/static/images/catalog-image-4.jpeg" alt="Layer Feed" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1598965402089-897ce52e8355?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="product-content-side">
+                        <span class="product-category-tag">Layer Feed</span>
+                        <h3 class="product-name">Layer Feed</h3>
+                        <p class="product-desc">Optimized nutrition profile engineered for egg-producing hens. Promotes long-term laying efficiency and supports thick eggshells.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 class="product-benefits-title">Key Benefits</h4>
+                            <ul class="product-benefits-list">
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Increased Egg Production Yield</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Strong Shell Quality (Calcium Rich)</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Balanced Minerals & Vitamins</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="/inquiry-page?product=Layer+Feed" class="btn btn-orange btn-product-inquiry">
+                            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                            <span>Inquiry Now</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Product 5 (Extra specialized option to fill catalog) -->
+                <div class="product-card reveal" data-category="special" style="transition-delay: 400ms;">
+                    <div class="product-img-side">
+                        <img src="/static/images/catalog-image-5.jpeg" alt="Custom Livestock Feed" class="product-img" onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="product-content-side">
+                        <span class="product-category-tag">Specialized Feed</span>
+                        <h3 class="product-name">Special Specialized Feed</h3>
+                        <p class="product-desc">Custom formulations packed with specific amino acids and vitamins for dairy animals, goats, or targeted breed requirements.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+                            <h4 class="product-benefits-title">Key Benefits</h4>
+                            <ul class="product-benefits-list">
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Custom Mineral Formulation Ratios</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Enhanced Milk & Lactation Yields</span>
+                                </li>
+                                <li class="product-benefit-item">
+                                    <i data-lucide="check" style="width: 16px; height: 16px; stroke-width: 3;"></i>
+                                    <span>Improved General Livestock Vigor</span>
+                                </li>
+                            </ul>
+                        </div>
+                        
+                        <a href="/inquiry-page?product=Specialized+Feed" class="btn btn-orange btn-product-inquiry">
+                            <i data-lucide="mail" style="width: 18px; height: 18px;"></i>
+                            <span>Inquiry Now</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Empty search result message -->
+            <div class="empty-state hidden" id="empty-state">
+                <i data-lucide="frown" style="width: 48px; height: 48px; color: var(--primary-orange);"></i>
+                <h3 style="font-size: 1.5rem;">No Products Found</h3>
+                <p>Try modifying your search text or switching categories.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Client-side filter script -->
+    <script>
+        let currentCategory = 'all';
+
+        function setCategory(category, button) {
+            currentCategory = category;
+            
+            // Toggle active pill button class
+            const buttons = document.querySelectorAll('.filter-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+            
+            filterProducts();
+        }
+
+        function filterProducts() {
+            const query = document.getElementById('catalog-search').value.toLowerCase();
+            const cards = document.querySelectorAll('.product-card');
+            let visibleCount = 0;
+            
+            cards.forEach(card => {
+                const category = card.getAttribute('data-category');
+                const name = card.querySelector('.product-name').innerText.toLowerCase();
+                const desc = card.querySelector('.product-desc').innerText.toLowerCase();
+                
+                const matchesCategory = (currentCategory === 'all' || category === currentCategory);
+                const matchesSearch = (name.includes(query) || desc.includes(query));
+                
+                if (matchesCategory && matchesSearch) {
+                    card.style.display = 'grid';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            const emptyState = document.getElementById('empty-state');
+            if (visibleCount === 0) {
+                emptyState.classList.remove('hidden');
+            } else {
+                emptyState.classList.add('hidden');
+            }
+        }
+    </script>
+{% endblock %}

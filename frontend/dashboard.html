@@ -1,0 +1,670 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Leads Dashboard | Nutrigo India Animal Feed{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Dashboard banner */
+    .dashboard-header {
+        background: linear-gradient(135deg, var(--bg-orange-light) 0%, rgba(255,255,255,1) 100%);
+        padding: 4rem 2rem 2.5rem 2rem;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Stats Grid */
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .stat-mini-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 1.5rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+
+    .stat-mini-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: var(--bg-green-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        flex-shrink: 0;
+    }
+
+    .stat-mini-card:nth-child(even) .stat-mini-icon {
+        background: var(--bg-orange-light);
+        color: var(--primary-orange);
+    }
+
+    .stat-mini-info {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .stat-mini-value {
+        font-size: 1.75rem;
+        font-weight: 800;
+        color: #1A3020;
+        line-height: 1.2;
+    }
+
+    .stat-mini-label {
+        font-size: 0.85rem;
+        color: var(--text-muted);
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Tab Layout */
+    .dashboard-panel {
+        max-width: 1200px;
+        margin: 3rem auto;
+        padding: 0 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        width: 100%;
+    }
+
+    .dashboard-tabs {
+        display: flex;
+        gap: 0.5rem;
+        border-bottom: 2px solid var(--border);
+        padding-bottom: 1px;
+    }
+
+    .tab-button {
+        background: none;
+        border: none;
+        padding: 0.85rem 1.8rem;
+        font-family: inherit;
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--text-muted);
+        cursor: pointer;
+        transition: var(--transition);
+        position: relative;
+        border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+    }
+
+    .tab-button:hover {
+        color: var(--primary-green);
+        background: rgba(46, 139, 87, 0.04);
+    }
+
+    .tab-button.active {
+        color: var(--primary-green);
+    }
+
+    .tab-button.active::after {
+        content: '';
+        position: absolute;
+        bottom: -2px;
+        left: 0;
+        width: 100%;
+        height: 3px;
+        background: var(--primary-green);
+        border-radius: 4px;
+    }
+
+    /* Leads Table Container */
+    .leads-table-wrapper {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-md);
+        overflow-x: auto;
+    }
+
+    table.leads-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+        font-size: 0.925rem;
+        min-width: 900px;
+    }
+
+    table.leads-table th {
+        background: #F1F5F2;
+        color: #1A3020;
+        font-weight: 700;
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid var(--border);
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.8px;
+    }
+
+    table.leads-table td {
+        padding: 1.1rem 1.25rem;
+        border-bottom: 1px solid rgba(0,0,0,0.04);
+        color: var(--text-main);
+        vertical-align: top;
+    }
+
+    table.leads-table tr:hover {
+        background: #FAFBF9;
+    }
+
+    /* Status Pills */
+    .status-pill {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.25rem 0.75rem;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+    }
+
+    .status-pill.pending {
+        background: var(--bg-orange-light);
+        color: var(--primary-orange);
+    }
+
+    .status-pill.contacted, .status-pill.approved {
+        background: var(--bg-green-light);
+        color: var(--primary-green);
+    }
+
+    .status-pill.closed, .status-pill.declined {
+        background: #E2E8F0;
+        color: #475569;
+    }
+
+    /* Actions styles */
+    .action-select {
+        padding: 0.4rem;
+        border-radius: 6px;
+        border: 1.5px solid var(--border);
+        background: var(--white);
+        font-family: inherit;
+        font-size: 0.85rem;
+        outline: none;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .action-select:focus {
+        border-color: var(--primary-green);
+    }
+
+    .btn-delete {
+        background: rgba(239, 68, 68, 0.08);
+        border: 1px solid rgba(239, 68, 68, 0.15);
+        color: red;
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .btn-delete:hover {
+        background: red;
+        color: var(--white);
+    }
+
+    .hidden-panel {
+        display: none !important;
+    }
+
+    .action-row {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .empty-rows {
+        text-align: center;
+        padding: 4rem !important;
+        color: var(--text-muted);
+    }
+
+    @media (max-width: 992px) {
+        .stats-row {
+            grid-template-columns: repeat(2, 1fr);
+        }
+    }
+
+    @media (max-width: 576px) {
+        .stats-row {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Dashboard Header Banner -->
+    <div class="dashboard-header">
+        <div class="section-container" style="gap: 1rem;">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+                <div>
+                    <span class="section-tag">Internal Admin</span>
+                    <h1 class="section-title">Leads & Partner Inquiries</h1>
+                </div>
+                <button class="btn btn-green-outline" onclick="handleLogout()" style="padding: 0.6rem 1.2rem; font-size: 0.9rem; border-color: red; color: red;">
+                    <i data-lucide="log-out" style="width: 16px; height: 16px;"></i>
+                    <span>Sign Out</span>
+                </button>
+            </div>
+            
+            <p class="section-subtitle" style="margin: 0;">
+                Review submitted requests from farmers and dealers who filed interest in Nutrigo products.
+            </p>
+            
+            <!-- Statistics Counters row -->
+            <div class="stats-row">
+                <div class="stat-mini-card">
+                    <div class="stat-mini-icon">
+                        <i data-lucide="mail" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="stat-total-inquiries">0</span>
+                        <span class="stat-mini-label">Total Inquiries</span>
+                    </div>
+                </div>
+                
+                <div class="stat-mini-card">
+                    <div class="stat-mini-icon" style="background: var(--bg-orange-light); color: var(--primary-orange);">
+                        <i data-lucide="clock" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="stat-pending-inquiries">0</span>
+                        <span class="stat-mini-label">Pending Inquiries</span>
+                    </div>
+                </div>
+
+                <div class="stat-mini-card">
+                    <div class="stat-mini-icon">
+                        <i data-lucide="handshake" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="stat-total-dealers">0</span>
+                        <span class="stat-mini-label">Dealer Applications</span>
+                    </div>
+                </div>
+
+                <div class="stat-mini-card">
+                    <div class="stat-mini-icon" style="background: var(--bg-orange-light); color: var(--primary-orange);">
+                        <i data-lucide="user-plus" style="width: 20px; height: 20px;"></i>
+                    </div>
+                    <div class="stat-mini-info">
+                        <span class="stat-mini-value" id="stat-pending-dealers">0</span>
+                        <span class="stat-mini-label">Pending Dealers</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leads Panel container -->
+    <div class="dashboard-panel">
+        <div class="dashboard-tabs">
+            <button class="tab-button active" id="tab-inquiries-btn" onclick="switchTab('inquiries')">Product Inquiries</button>
+            <button class="tab-button" id="tab-dealers-btn" onclick="switchTab('dealers')">Dealer Applications</button>
+        </div>
+
+        <!-- Tab 1: Product Inquiries Grid -->
+        <div class="leads-table-wrapper" id="panel-inquiries">
+            <table class="leads-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Client Info</th>
+                        <th>Location</th>
+                        <th>Product & Qty</th>
+                        <th>Message</th>
+                        <th>Submitted At</th>
+                        <th>Status</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="inquiries-tbody">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Tab 2: Dealer Enquiries Grid -->
+        <div class="leads-table-wrapper hidden-panel" id="panel-dealers">
+            <table class="leads-table">
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">ID</th>
+                        <th>Business Profile</th>
+                        <th>Location</th>
+                        <th>Experience & Scale</th>
+                        <th>Current Brands</th>
+                        <th>Message</th>
+                        <th>Submitted At</th>
+                        <th>Status</th>
+                        <th style="width: 180px;">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="dealers-tbody">
+                    <!-- Loaded dynamically -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Admin dashboard controller scripts -->
+    <script>
+        // Auth Fetch Wrapper to inject the token
+        async function fetchAdmin(url, options = {}) {
+            const token = localStorage.getItem("token");
+            if (token) {
+                if (!options.headers) {
+                    options.headers = {};
+                }
+                if (!(options.body instanceof FormData) && !options.headers["Content-Type"]) {
+                    options.headers["Content-Type"] = "application/json";
+                }
+                options.headers["Authorization"] = `Bearer ${token}`;
+            }
+            
+            const response = await fetch(url, options);
+            if (response.status === 401 || response.status === 403) {
+                localStorage.removeItem("token");
+                localStorage.removeItem("userRole");
+                showToast("Session expired. Please log in.", "error");
+                setTimeout(() => {
+                    window.location.href = "/admin-login";
+                }, 1200);
+            }
+            return response;
+        }
+
+        // Logout
+        async function handleLogout() {
+            try {
+                await fetchAdmin("/api/admin/logout", { method: "POST" });
+            } catch (e) {
+                console.error("Logout error", e);
+            }
+            localStorage.removeItem("token");
+            localStorage.removeItem("userRole");
+            localStorage.removeItem("userName");
+            localStorage.removeItem("userEmail");
+            showToast("Successfully signed out!", "success");
+            setTimeout(() => {
+                window.location.href = "/admin-login";
+            }, 1000);
+        }
+
+        // Tabs switching logic
+        function switchTab(tabName) {
+            const btnInq = document.getElementById("tab-inquiries-btn");
+            const btnDlr = document.getElementById("tab-dealers-btn");
+            const pnlInq = document.getElementById("panel-inquiries");
+            const pnlDlr = document.getElementById("panel-dealers");
+
+            if (tabName === "inquiries") {
+                btnInq.classList.add("active");
+                btnDlr.classList.remove("active");
+                pnlInq.classList.remove("hidden-panel");
+                pnlDlr.classList.add("hidden-panel");
+            } else {
+                btnInq.classList.remove("active");
+                btnDlr.classList.add("active");
+                pnlInq.classList.add("hidden-panel");
+                pnlDlr.classList.remove("hidden-panel");
+            }
+        }
+
+        // Fetch Stats Overview
+        async function fetchStats() {
+            try {
+                const response = await fetchAdmin("/api/admin/stats");
+                if (!response.ok) return;
+                const stats = await response.json();
+                
+                document.getElementById("stat-total-inquiries").innerText = stats.total_inquiries;
+                document.getElementById("stat-pending-inquiries").innerText = stats.pending_inquiries;
+                document.getElementById("stat-total-dealers").innerText = stats.total_dealers;
+                document.getElementById("stat-pending-dealers").innerText = stats.pending_dealers;
+            } catch (err) {
+                console.error("Fetch stats error", err);
+            }
+        }
+
+        // Fetch and render product inquiries
+        async function loadInquiries() {
+            const tbody = document.getElementById("inquiries-tbody");
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem;">Loading inquiries data...</td></tr>`;
+            
+            try {
+                const response = await fetchAdmin("/api/admin/inquiries");
+                if (!response.ok) return;
+                const data = await response.json();
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="8" class="empty-rows">No inquiries received yet.</td></tr>`;
+                    return;
+                }
+                
+                tbody.innerHTML = "";
+                data.forEach(inq => {
+                    const tr = document.createElement("tr");
+                    const statusClass = inq.status.toLowerCase();
+                    
+                    tr.innerHTML = `
+                        <td style="font-weight:700;">#${inq.id}</td>
+                        <td>
+                            <strong>${inq.name}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.85rem;">
+                                <i data-lucide="phone" style="width:12px; height:12px; display:inline-block; vertical-align:middle; margin-right:3px;"></i>${inq.mobile}<br>
+                                ${inq.email ? '<i data-lucide="mail" style="width:12px; height:12px; display:inline-block; vertical-align:middle; margin-right:3px;"></i>' + inq.email : ''}
+                            </span>
+                        </td>
+                        <td>${inq.city}, ${inq.state}</td>
+                        <td>
+                            <strong>${inq.product_interested}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.85rem;">
+                                Farm: ${inq.farm_type}<br>
+                                Qty: ${inq.quantity || 'Not specified'}
+                            </span>
+                        </td>
+                        <td style="max-width:250px; font-size:0.85rem; color:var(--text-muted); line-height:1.4;">${inq.message || '—'}</td>
+                        <td>${inq.created_at}</td>
+                        <td>
+                            <span class="status-pill ${statusClass}">${inq.status}</span>
+                        </td>
+                        <td>
+                            <div class="action-row">
+                                <select class="action-select" onchange="updateInquiryStatus(${inq.id}, this.value)">
+                                    <option value="Pending" ${inq.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Contacted" ${inq.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                                    <option value="Closed" ${inq.status === 'Closed' ? 'selected' : ''}>Closed</option>
+                                </select>
+                                <button class="btn-delete" onclick="deleteInquiry(${inq.id})" title="Delete lead">
+                                    <i data-lucide="trash-2" style="width:16px; height:16px;"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                lucide.createIcons();
+            } catch (err) {
+                console.error("Load inquiries error", err);
+                tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:2rem; color:red;">Failed to load inquiries.</td></tr>`;
+            }
+        }
+
+        // Fetch and render dealer applications
+        async function loadDealers() {
+            const tbody = document.getElementById("dealers-tbody");
+            tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2rem;">Loading dealer data...</td></tr>`;
+            
+            try {
+                const response = await fetchAdmin("/api/admin/dealer-enquiries");
+                if (!response.ok) return;
+                const data = await response.json();
+                
+                if (data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="9" class="empty-rows">No dealer applications received yet.</td></tr>`;
+                    return;
+                }
+                
+                tbody.innerHTML = "";
+                data.forEach(dlr => {
+                    const tr = document.createElement("tr");
+                    const statusClass = dlr.status.toLowerCase();
+                    
+                    tr.innerHTML = `
+                        <td style="font-weight:700;">#${dlr.id}</td>
+                        <td>
+                            <strong>${dlr.business_name}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.85rem;">
+                                Contact: ${dlr.contact_person}<br>
+                                Phone: ${dlr.mobile}<br>
+                                ${dlr.email ? 'Email: ' + dlr.email : ''}
+                            </span>
+                        </td>
+                        <td>${dlr.city}, ${dlr.state}</td>
+                        <td>
+                            <strong>Exp: ${dlr.years_in_business || '—'}</strong><br>
+                            <span style="color:var(--text-muted); font-size:0.85rem;">Area: ${dlr.distribution_area || 'Not specified'}</span>
+                        </td>
+                        <td style="font-size:0.85rem;">${dlr.current_brands || '—'}</td>
+                        <td style="max-width:200px; font-size:0.85rem; color:var(--text-muted); line-height:1.4;">${dlr.message || '—'}</td>
+                        <td>${dlr.created_at}</td>
+                        <td>
+                            <span class="status-pill ${statusClass}">${dlr.status}</span>
+                        </td>
+                        <td>
+                            <div class="action-row">
+                                <select class="action-select" onchange="updateDealerStatus(${dlr.id}, this.value)">
+                                    <option value="Pending" ${dlr.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                                    <option value="Approved" ${dlr.status === 'Approved' ? 'selected' : ''}>Approved</option>
+                                    <option value="Declined" ${dlr.status === 'Declined' ? 'selected' : ''}>Declined</option>
+                                </select>
+                                <button class="btn-delete" onclick="deleteDealer(${dlr.id})" title="Delete lead">
+                                    <i data-lucide="trash-2" style="width:16px; height:16px;"></i>
+                                </button>
+                            </div>
+                        </td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+                lucide.createIcons();
+            } catch (err) {
+                console.error("Load dealers error", err);
+                tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; padding:2rem; color:red;">Failed to load dealer applications.</td></tr>`;
+            }
+        }
+
+        // Update Inquiry Status
+        async function updateInquiryStatus(id, newStatus) {
+            const formData = new FormData();
+            formData.append("status", newStatus);
+            
+            try {
+                const response = await fetchAdmin(`/api/admin/inquiries/${id}/status`, {
+                    method: "PUT",
+                    body: formData
+                });
+                const res = await response.json();
+                if (response.ok && res.success) {
+                    showToast("Inquiry status updated!", "success");
+                    fetchStats();
+                    loadInquiries();
+                } else {
+                    showToast("Failed to update status", "error");
+                }
+            } catch (err) {
+                showToast("Network error", "error");
+            }
+        }
+
+        // Update Dealer Status
+        async function updateDealerStatus(id, newStatus) {
+            const formData = new FormData();
+            formData.append("status", newStatus);
+            
+            try {
+                const response = await fetchAdmin(`/api/admin/dealer-enquiries/${id}/status`, {
+                    method: "PUT",
+                    body: formData
+                });
+                const res = await response.json();
+                if (response.ok && res.success) {
+                    showToast("Dealer status updated!", "success");
+                    fetchStats();
+                    loadDealers();
+                } else {
+                    showToast("Failed to update status", "error");
+                }
+            } catch (err) {
+                showToast("Network error", "error");
+            }
+        }
+
+        // Delete Inquiry Row
+        async function deleteInquiry(id) {
+            if (!confirm(`Are you sure you want to delete inquiry #${id}?`)) return;
+            
+            try {
+                const response = await fetchAdmin(`/api/admin/inquiries/${id}/delete`, {
+                    method: "POST"
+                });
+                const res = await response.json();
+                if (response.ok && res.success) {
+                    showToast("Lead deleted successfully.", "success");
+                    fetchStats();
+                    loadInquiries();
+                } else {
+                    showToast("Failed to delete lead", "error");
+                }
+            } catch (err) {
+                showToast("Network error", "error");
+            }
+        }
+
+        // Delete Dealer Application Row
+        async function deleteDealer(id) {
+            if (!confirm(`Are you sure you want to delete dealer application #${id}?`)) return;
+            
+            try {
+                const response = await fetchAdmin(`/api/admin/dealer-enquiries/${id}/delete`, {
+                    method: "POST"
+                });
+                const res = await response.json();
+                if (response.ok && res.success) {
+                    showToast("Application deleted.", "success");
+                    fetchStats();
+                    loadDealers();
+                } else {
+                    showToast("Failed to delete application", "error");
+                }
+            } catch (err) {
+                showToast("Network error", "error");
+            }
+        }
+
+        // Dashboard Initializer
+        document.addEventListener("DOMContentLoaded", () => {
+            fetchStats();
+            loadInquiries();
+            loadDealers();
+        });
+    </script>
+{% endblock %}

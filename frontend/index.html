@@ -1,0 +1,651 @@
+{% extends "base.html" %}
+
+{% block title %}Nutrigo India Animal Feed | High-Yield Poultry & Livestock Nutrition{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Hero Section */
+    .hero-section {
+        position: relative;
+        background: linear-gradient(135deg, rgba(244, 246, 240, 0.9) 0%, rgba(232, 245, 233, 0.4) 100%);
+        padding: 7rem 2rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .hero-container {
+        max-width: 1200px;
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 4rem;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .hero-content {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+    }
+
+    .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        align-self: flex-start;
+        background: var(--bg-green-light);
+        border: 1px solid rgba(46, 139, 87, 0.15);
+        color: var(--primary-green);
+        padding: 0.4rem 1rem;
+        border-radius: 50px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .hero-title {
+        font-size: 3.5rem;
+        line-height: 1.15;
+        font-weight: 800;
+        color: #1A3020;
+    }
+
+    .hero-title span {
+        color: var(--primary-orange);
+    }
+
+    .hero-subtitle {
+        font-size: 1.2rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+    }
+
+    .hero-buttons {
+        display: flex;
+        gap: 1rem;
+        margin-top: 1rem;
+    }
+
+    /* Floating bag animation for hero image */
+    .hero-image-wrapper {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .hero-main-img {
+        width: 100%;
+        max-width: 380px;
+        height: auto;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        transform: rotate(-3deg);
+        animation: floatBag 6s ease-in-out infinite;
+        border: 4px solid var(--white);
+    }
+
+    .hero-bg-decorative {
+        position: absolute;
+        width: 120%;
+        height: 120%;
+        background: radial-gradient(circle, rgba(46, 139, 87, 0.1) 0%, rgba(46, 139, 87, 0) 70%);
+        z-index: -1;
+    }
+
+    /* Why Choose Nutrigo Cards */
+    .features-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 2rem;
+    }
+
+    .feature-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        padding: 2.5rem 2rem;
+        border-radius: var(--radius-md);
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .feature-card::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: var(--primary-green);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .feature-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+        border-color: rgba(46, 139, 87, 0.2);
+    }
+
+    .feature-card:hover::before {
+        opacity: 1;
+    }
+
+    .feature-icon-wrapper {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: var(--bg-green-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        font-size: 1.5rem;
+    }
+
+    .feature-card:nth-child(even) .feature-icon-wrapper {
+        background: var(--bg-orange-light);
+        color: var(--primary-orange);
+    }
+
+    .feature-card:nth-child(even)::before {
+        background: var(--primary-orange);
+    }
+
+    .feature-title {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #1A3020;
+    }
+
+    .feature-desc {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Product Preview Cards */
+    .preview-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2.5rem;
+    }
+
+    .preview-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-md);
+        border: 1px solid var(--border);
+        transition: var(--transition);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .preview-card:hover {
+        transform: translateY(-6px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .preview-img-container {
+        height: 280px;
+        overflow: hidden;
+        background: #ECEFEA;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem;
+    }
+
+    .preview-img {
+        max-height: 100%;
+        max-width: 100%;
+        object-fit: contain;
+        transition: var(--transition);
+    }
+
+    .preview-card:hover .preview-img {
+        transform: scale(1.05) rotate(2deg);
+    }
+
+    .preview-card-content {
+        padding: 2rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        flex: 1;
+    }
+
+    .preview-title {
+        font-size: 1.4rem;
+        font-weight: 700;
+    }
+
+    .preview-desc {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+        flex: 1;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3rem;
+        text-align: center;
+    }
+
+    .stat-card {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        background: var(--white);
+        padding: 2.5rem 1.5rem;
+        border-radius: var(--radius-md);
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .stat-number {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--primary-green);
+        font-family: 'Outfit', sans-serif;
+        line-height: 1;
+    }
+
+    .stat-card:nth-child(even) .stat-number {
+        color: var(--primary-orange);
+    }
+
+    .stat-label {
+        font-size: 1rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--text-muted);
+    }
+
+    /* Process Flow */
+    .process-timeline {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        position: relative;
+        gap: 1.5rem;
+        margin-top: 2rem;
+    }
+
+    /* Connection Line */
+    .process-timeline::after {
+        content: '';
+        position: absolute;
+        top: 45px;
+        left: 5%;
+        width: 90%;
+        height: 3px;
+        background: repeating-linear-gradient(to right, var(--primary-green), var(--primary-green) 8px, transparent 8px, transparent 16px);
+        z-index: 1;
+    }
+
+    .process-step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 1rem;
+        flex: 1;
+        position: relative;
+        z-index: 2;
+    }
+
+    .process-icon-outer {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 4px solid var(--bg-orange-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-md);
+        transition: var(--transition);
+    }
+
+    .process-step:nth-child(even) .process-icon-outer {
+        border-color: var(--bg-green-light);
+    }
+
+    .process-icon-inner {
+        width: 70px;
+        height: 70px;
+        border-radius: 50%;
+        background: var(--primary-orange);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--white);
+    }
+
+    .process-step:nth-child(even) .process-icon-inner {
+        background: var(--primary-green);
+    }
+
+    .process-step:hover .process-icon-outer {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .process-step-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1A3020;
+    }
+
+    .process-step-desc {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        line-height: 1.4;
+        max-width: 180px;
+    }
+
+    @keyframes floatBag {
+        0%, 100% {
+            transform: translateY(0) rotate(-3deg);
+        }
+        50% {
+            transform: translateY(-15px) rotate(1deg);
+        }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .hero-container {
+            grid-template-columns: 1fr;
+            text-align: center;
+            gap: 3rem;
+        }
+        .hero-buttons, .hero-badge {
+            align-self: center;
+        }
+        .features-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .preview-grid {
+            grid-template-columns: 1fr 1fr;
+        }
+        .stats-grid {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+        }
+        .process-timeline {
+            flex-direction: column;
+            gap: 3rem;
+            align-items: center;
+        }
+        .process-timeline::after {
+            display: none;
+        }
+        .process-step-desc {
+            max-width: 300px;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .hero-title {
+            font-size: 2.3rem;
+        }
+        .features-grid, .preview-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Hero Section -->
+    <div class="hero-section">
+        <div class="hero-container">
+            <div class="hero-content reveal">
+                <div class="hero-badge">
+                    <i data-lucide="sparkles" style="width: 14px; height: 14px;"></i>
+                    <span>Premium Animal Nutrition</span>
+                </div>
+                <h1 class="hero-title">Premium Quality Animal Feed For <span>Better Growth</span> & Profits</h1>
+                <p class="hero-subtitle">Providing scientifically formulated poultry and livestock nutrition solutions trusted by farmers, dealers, and distributors across India.</p>
+                <div class="hero-buttons">
+                    <a href="/products-page" class="btn btn-orange">
+                        <span>View Products</span>
+                        <i data-lucide="arrow-right" style="width: 18px; height: 18px;"></i>
+                    </a>
+                    <a href="/inquiry-page" class="btn btn-green-outline">
+                        <span>Send Inquiry</span>
+                        <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                    </a>
+                </div>
+            </div>
+            <div class="hero-image-wrapper reveal" style="transition-delay: 200ms;">
+                <div class="hero-bg-decorative"></div>
+                <img src="/static/images/catalog-image-1.jpeg" alt="Nutrigo Feed Bag" class="hero-main-img" onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=600&q=80'">
+            </div>
+        </div>
+    </div>
+
+    <!-- Why Choose Section -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Value Highlights</span>
+                <h2 class="section-title">Why Choose Nutrigo Feed?</h2>
+                <p class="section-subtitle">We merge top-tier agricultural science with premium ingredients to support healthy herds and high yields.</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card reveal">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="award" style="width: 28px; height: 28px;"></i>
+                    </div>
+                    <h3 class="feature-title">Premium Nutrition</h3>
+                    <p class="feature-desc">Scientifically balanced feed formulas designed for optimal growth and maximum output.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 100ms;">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="check-circle" style="width: 28px; height: 28px;"></i>
+                    </div>
+                    <h3 class="feature-title">Consistent Quality</h3>
+                    <p class="feature-desc">Strict manufacturing process and testing procedures ensure every batch is top quality.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 200ms;">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="trending-up" style="width: 28px; height: 28px;"></i>
+                    </div>
+                    <h3 class="feature-title">Better Feed Conversion</h3>
+                    <p class="feature-desc">Engineered to increase Feed Conversion Ratio (FCR), delivering better profits for farmers.</p>
+                </div>
+                <div class="feature-card reveal" style="transition-delay: 300ms;">
+                    <div class="feature-icon-wrapper">
+                        <i data-lucide="users" style="width: 28px; height: 28px;"></i>
+                    </div>
+                    <h3 class="feature-title">Trusted By Farmers</h3>
+                    <p class="feature-desc">A preferred supply brand for hundreds of poultry and livestock farms across regions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Category Section -->
+    <section class="section-green">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Our Products</span>
+                <h2 class="section-title">Explore Specialized Feeds</h2>
+                <p class="section-subtitle">We supply a complete suite of feed formulations custom-made for varying animal growth cycles.</p>
+            </div>
+            <div class="preview-grid">
+                <!-- Card 1 -->
+                <div class="preview-card reveal">
+                    <div class="preview-img-container">
+                        <img src="/static/images/catalog-image-2.jpeg" alt="Broiler Feed" class="preview-img" onerror="this.src='https://images.unsplash.com/photo-1548550022-cbfbe38555e4?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="preview-card-content">
+                        <h3 class="preview-title">Broiler Feed</h3>
+                        <p class="preview-desc">Formulated Pre-Starter, Starter, and Grower feeds loaded with proteins and essential amino acids for rapid and healthy weight gain.</p>
+                        <a href="/products-page" class="btn btn-green-outline" style="align-self: flex-start; padding: 0.6rem 1.2rem; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="preview-card reveal" style="transition-delay: 150ms;">
+                    <div class="preview-img-container">
+                        <img src="/static/images/catalog-image-4.jpeg" alt="Layer Feed" class="preview-img" onerror="this.src='https://images.unsplash.com/photo-1598965402089-897ce52e8355?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="preview-card-content">
+                        <h3 class="preview-title">Layer Feed</h3>
+                        <p class="preview-desc">Perfect mineral and calcium blends developed to boost egg laying duration, shell strength, and overall bird energy levels.</p>
+                        <a href="/products-page" class="btn btn-green-outline" style="align-self: flex-start; padding: 0.6rem 1.2rem; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="preview-card reveal" style="transition-delay: 300ms;">
+                    <div class="preview-img-container">
+                        <!-- Using an image that was copied -->
+                        <img src="/static/images/catalog-image-5.jpeg" alt="Special Nutrition Feed" class="preview-img" onerror="this.src='https://images.unsplash.com/photo-1516467508483-a7212febe31a?auto=format&fit=crop&w=500&q=80'">
+                    </div>
+                    <div class="preview-card-content">
+                        <h3 class="preview-title">Special Nutrition Feed</h3>
+                        <p class="preview-desc">Tailor-made feed rations packed with custom vitamins for multi-species livestock herds needing accelerated growth.</p>
+                        <a href="/products-page" class="btn btn-green-outline" style="align-self: flex-start; padding: 0.6rem 1.2rem; font-size: 0.9rem;">View Details</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Company Stats Section -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="stats-grid">
+                <div class="stat-card reveal">
+                    <span class="stat-number" data-target="5000">0</span>
+                    <span class="stat-label">Happy Farmers</span>
+                </div>
+                <div class="stat-card reveal" style="transition-delay: 100ms;">
+                    <span class="stat-number" data-target="200">0</span>
+                    <span class="stat-label">Dealers & Partners</span>
+                </div>
+                <div class="stat-card reveal" style="transition-delay: 200ms;">
+                    <span class="stat-number" data-target="50">0</span>
+                    <span class="stat-label">Districts Served</span>
+                </div>
+                <div class="stat-card reveal" style="transition-delay: 300ms;">
+                    <span class="stat-number" data-target="10">0</span>
+                    <span class="stat-label">Years Experience</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Process Section -->
+    <section class="section-orange">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Quality Check</span>
+                <h2 class="section-title">Our Production & Supply Flow</h2>
+                <p class="section-subtitle">We enforce structural quality checks at every level of our manufacturing to supply dependable animal nutrition products.</p>
+            </div>
+            <div class="process-timeline reveal">
+                <!-- Step 1 -->
+                <div class="process-step">
+                    <div class="process-icon-outer">
+                        <div class="process-icon-inner">
+                            <i data-lucide="cog" style="width: 32px; height: 32px;"></i>
+                        </div>
+                    </div>
+                    <h4 class="process-step-title">Manufacturing</h4>
+                    <p class="process-step-desc">Formulated using top-tier grains and micro-nutrients in automated plants.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="process-step">
+                    <div class="process-icon-outer">
+                        <div class="process-icon-inner">
+                            <i data-lucide="shield-check" style="width: 32px; height: 32px;"></i>
+                        </div>
+                    </div>
+                    <h4 class="process-step-title">Quality Testing</h4>
+                    <p class="process-step-desc">Rigorous chemical analyses to measure nutritional potency.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="process-step">
+                    <div class="process-icon-outer">
+                        <div class="process-icon-inner">
+                            <i data-lucide="package" style="width: 32px; height: 32px;"></i>
+                        </div>
+                    </div>
+                    <h4 class="process-step-title">Packaging</h4>
+                    <p class="process-step-desc">Packed in moisture-proof material to maintain long shelf-life freshness.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="process-step">
+                    <div class="process-icon-outer">
+                        <div class="process-icon-inner">
+                            <i data-lucide="truck" style="width: 32px; height: 32px;"></i>
+                        </div>
+                    </div>
+                    <h4 class="process-step-title">Distribution</h4>
+                    <p class="process-step-desc">Timely supply delivery routes direct to farming operations and dealers.</p>
+                </div>
+                <!-- Step 5 -->
+                <div class="process-step">
+                    <div class="process-icon-outer">
+                        <div class="process-icon-inner">
+                            <i data-lucide="thumbs-up" style="width: 32px; height: 32px;"></i>
+                        </div>
+                    </div>
+                    <h4 class="process-step-title">Customer Success</h4>
+                    <p class="process-step-desc">Consistent field results and farm weight-gain profitability reports.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive stats counter script -->
+    <script>
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                const updateCounter = () => {
+                    const current = +counter.innerText.replace('+', '');
+                    const increment = target / 50; // speed control
+                    if (current < target) {
+                        const nextValue = Math.ceil(current + increment);
+                        counter.innerText = nextValue + (target === 5000 ? '+' : target === 200 ? '+' : target === 50 ? '+' : '+');
+                        setTimeout(updateCounter, 25);
+                    } else {
+                        counter.innerText = target + '+';
+                    }
+                };
+                
+                // Trigger animation only once
+                const observer = new IntersectionObserver((entries) => {
+                    if (entries[0].isIntersecting) {
+                        updateCounter();
+                        observer.unobserve(counter);
+                    }
+                }, { threshold: 0.5 });
+                observer.observe(counter);
+            });
+        }
+        document.addEventListener('DOMContentLoaded', animateCounters);
+    </script>
+{% endblock %}

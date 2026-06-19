@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nutrigo India Animal Feed - Value For Money{% endblock %}</title>
+    
+    <!-- Meta Tags for SEO -->
+    <meta name="description" content="Nutrigo India Animal Feed specializes in premium quality broiler feed, layer feed, and poultry nutrition. Serving Maharashtra and India with scientifically formulated feed.">
+    <meta name="keywords" content="Animal Feed Manufacturer, Poultry Feed, Broiler Feed, Layer Feed, Poultry Nutrition, Animal Nutrition, Feed Supplier India, Poultry Feed Maharashtra">
+    
+    <!-- Open Graph tags for Social Sharing -->
+    <meta property="og:title" content="Nutrigo India Animal Feed - Value For Money">
+    <meta property="og:description" content="Providing scientifically formulated poultry and livestock nutrition solutions trusted by farmers, dealers, and distributors across India.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.nutrigoindia.com/">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons via CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --primary-orange: #F47C20;
+            --primary-green: #2E8B57;
+            --primary-green-dark: #1E603C;
+            --white: #FFFFFF;
+            --bg-light: #FAFAF5;
+            --bg-green-light: #E8F5E9;
+            --bg-orange-light: #FFF3E8;
+            --text-main: #333333;
+            --text-muted: #666666;
+            --border: rgba(46, 139, 87, 0.08);
+            --radius-sm: 8px;
+            --radius-md: 14px;
+            --radius-lg: 24px;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 10px 30px rgba(46, 139, 87, 0.05);
+            --shadow-lg: 0 20px 50px rgba(46, 139, 87, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Outfit', sans-serif;
+            color: #1A3020;
+            font-weight: 700;
+        }
+
+        /* Sticky Header */
+        header {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            flex-direction: column;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -1px;
+            line-height: 1;
+        }
+
+        .logo-nutri {
+            color: var(--primary-green);
+        }
+
+        .logo-go {
+            color: var(--primary-orange);
+        }
+
+        .logo-tagline {
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 2px;
+        }
+
+        /* Navigation Links */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-link {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 0.5rem 0.8rem;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--primary-green);
+            background: rgba(46, 139, 87, 0.05);
+        }
+
+        .nav-link.active {
+            color: var(--primary-green);
+            font-weight: 700;
+        }
+
+        .nav-link.active::after {
+            content: '';
+            display: block;
+            width: 16px;
+            height: 3px;
+            background: var(--primary-orange);
+            border-radius: 2px;
+            margin-top: 2px;
+        }
+
+        /* CTA Button */
+        .btn-contact {
+            background-color: var(--primary-green);
+            color: var(--white);
+            text-decoration: none;
+            padding: 0.7rem 1.4rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            box-shadow: 0 4px 12px rgba(46, 139, 87, 0.2);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-contact:hover {
+            background-color: var(--primary-green-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 18px rgba(46, 139, 87, 0.3);
+        }
+
+        /* Mobile Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--primary-green);
+        }
+
+        /* Mobile Drawer */
+        .mobile-drawer {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 300px;
+            height: 100vh;
+            background: var(--white);
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.05);
+            transition: right 0.4s ease;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .mobile-drawer.open {
+            right: 0;
+        }
+
+        .mobile-drawer-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 1rem;
+        }
+
+        .mobile-drawer-close {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-main);
+        }
+
+        .mobile-nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            list-style: none;
+        }
+
+        .mobile-nav-link {
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 600;
+            padding: 0.5rem 0;
+            display: block;
+            border-bottom: 1px solid rgba(0,0,0,0.02);
+            transition: var(--transition);
+        }
+
+        .mobile-nav-link:hover {
+            color: var(--primary-green);
+            padding-left: 8px;
+        }
+
+        .drawer-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.3);
+            z-index: 1999;
+            opacity: 0;
+            pointer-events: none;
+            backdrop-filter: blur(4px);
+            transition: opacity 0.3s ease;
+        }
+
+        .drawer-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* Main layout structure */
+        main {
+            flex: 1;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Alternating Sections Structure */
+        section {
+            padding: 5.5rem 2rem;
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 3rem;
+        }
+
+        .section-white {
+            background-color: var(--white);
+        }
+
+        .section-light {
+            background-color: var(--bg-light);
+        }
+
+        .section-green {
+            background-color: var(--bg-green-light);
+        }
+
+        .section-orange {
+            background-color: var(--bg-orange-light);
+        }
+
+        /* Section Headings */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .section-tag {
+            color: var(--primary-orange);
+            font-weight: 800;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            line-height: 1.2;
+            color: #1A3020;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Buttons & Badges */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.6rem;
+            padding: 0.85rem 1.8rem;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            border: none;
+        }
+
+        .btn-orange {
+            background-color: var(--primary-orange);
+            color: var(--white);
+            box-shadow: 0 4px 14px rgba(244, 124, 32, 0.25);
+        }
+
+        .btn-orange:hover {
+            background-color: #d8650e;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 124, 32, 0.35);
+        }
+
+        .btn-green-outline {
+            border: 2px solid var(--primary-green);
+            color: var(--primary-green);
+            background: transparent;
+        }
+
+        .btn-green-outline:hover {
+            background: rgba(46, 139, 87, 0.05);
+            transform: translateY(-2px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #1A281E;
+            color: #A3B899;
+            padding: 5rem 2rem 2rem 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            display: flex;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .footer-container {
+            max-width: 1200px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2.5fr 1.2fr 1.3fr 2fr;
+            gap: 3rem;
+        }
+
+        .footer-logo-desc {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .footer-desc {
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .footer-title {
+            color: var(--white);
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .footer-title::after {
+            content: '';
+            display: block;
+            width: 30px;
+            height: 2.5px;
+            background: var(--primary-orange);
+            margin-top: 0.5rem;
+            border-radius: 2px;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .footer-links a {
+            color: #A3B899;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+            padding-left: 6px;
+        }
+
+        .footer-contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .footer-contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            line-height: 1.5;
+        }
+
+        .footer-contact-item i {
+            color: var(--primary-orange);
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 0.75rem;
+        }
+
+        .social-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .social-icon:hover {
+            background: var(--primary-green);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+        }
+
+        /* Floating Action Buttons */
+        .floating-cta-container {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+        }
+
+        .floating-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .floating-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .floating-phone {
+            background-color: var(--primary-orange);
+            box-shadow: 0 6px 20px rgba(244, 124, 32, 0.3);
+        }
+
+        .floating-whatsapp {
+            background-color: #25D366;
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Toast Message Layer */
+        #toast-container {
+            position: fixed;
+            top: 5.5rem;
+            right: 2rem;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            max-width: 380px;
+            width: 100%;
+        }
+
+        .toast {
+            background: var(--white);
+            border-left: 4px solid var(--primary-green);
+            box-shadow: var(--shadow-lg);
+            padding: 1.1rem 1.4rem;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            animation: slideIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+            opacity: 0;
+            border: 1px solid var(--border);
+        }
+
+        .toast.success {
+            border-left-color: var(--primary-green);
+        }
+
+        .toast.error {
+            border-left-color: red;
+        }
+
+        .toast.warning {
+            border-left-color: var(--primary-orange);
+        }
+
+        .toast-message {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            cursor: pointer;
+            font-size: 1.25rem;
+            line-height: 1;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F3F0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C4CDC8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9AA79F;
+        }
+
+        /* Scroll Animations Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(120%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes fadeOut {
+            to {
+                transform: translateY(-10px);
+                opacity: 0;
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 992px) {
+            .footer-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 0.5rem 0;
+            }
+            .nav-menu, .btn-contact-header {
+                display: none;
+            }
+            .hamburger {
+                display: block;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            section {
+                padding: 4rem 1.5rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+            .footer-bottom {
+                flex-direction: column;
+                gap: 1.5rem;
+                text-align: center;
+            }
+        }
+
+        {% block extra_css %}{% endblock %}
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="header-container">
+            <a href="/" class="logo-container">
+                <span class="logo-text"><span class="logo-nutri">nutri</span><span class="logo-go">go</span></span>
+                <span class="logo-tagline">Value For Money</span>
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="/" class="nav-link" id="nav-home">Home</a></li>
+                <li><a href="/products-page" class="nav-link" id="nav-products">Products</a></li>
+                <li><a href="/customers-page" class="nav-link" id="nav-customers">Customers</a></li>
+                <li><a href="/about-page" class="nav-link" id="nav-about">About Us</a></li>
+                <li><a href="/inquiry-page" class="nav-link" id="nav-inquiry">Inquiry</a></li>
+                <li><a href="/dealer-page" class="nav-link" id="nav-dealer">Dealer Enquiry</a></li>
+            </ul>
+
+            <a href="/inquiry-page" class="btn-contact btn-contact-header">
+                <i data-lucide="phone-call" style="width: 16px; height: 16px;"></i>
+                <span>Contact Now</span>
+            </a>
+
+            <!-- Mobile Hamburger Menu Button -->
+            <button class="hamburger" onclick="toggleDrawer()">
+                <i data-lucide="menu" style="width: 28px; height: 28px;"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="drawer-overlay" id="drawer-overlay" onclick="toggleDrawer()"></div>
+    <div class="mobile-drawer" id="mobile-drawer">
+        <div class="mobile-drawer-header">
+            <a href="/" class="logo-container">
+                <span class="logo-text"><span class="logo-nutri">nutri</span><span class="logo-go">go</span></span>
+                <span class="logo-tagline">Value For Money</span>
+            </a>
+            <button class="mobile-drawer-close" onclick="toggleDrawer()">
+                <i data-lucide="x" style="width: 28px; height: 28px;"></i>
+            </button>
+        </div>
+        <ul class="mobile-nav-links">
+            <li><a href="/" class="mobile-nav-link" onclick="toggleDrawer()">Home</a></li>
+            <li><a href="/products-page" class="mobile-nav-link" onclick="toggleDrawer()">Products</a></li>
+            <li><a href="/customers-page" class="mobile-nav-link" onclick="toggleDrawer()">Customers</a></li>
+            <li><a href="/about-page" class="mobile-nav-link" onclick="toggleDrawer()">About Us</a></li>
+            <li><a href="/inquiry-page" class="mobile-nav-link" onclick="toggleDrawer()">Inquiry</a></li>
+            <li><a href="/dealer-page" class="mobile-nav-link" onclick="toggleDrawer()">Dealer Enquiry</a></li>
+        </ul>
+        <a href="/inquiry-page" class="btn-contact" style="margin-top: 1rem;" onclick="toggleDrawer()">
+            <i data-lucide="phone-call" style="width: 16px; height: 16px;"></i>
+            <span>Contact Now</span>
+        </a>
+    </div>
+
+    <!-- Toast alerts container -->
+    <div id="toast-container"></div>
+
+    <!-- Main Content Block -->
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-grid">
+                <div class="footer-logo-desc">
+                    <a href="/" class="logo-container">
+                        <span class="logo-text" style="font-size: 2rem;"><span class="logo-nutri">nutri</span><span class="logo-go">go</span></span>
+                        <span class="logo-tagline" style="color: rgba(255,255,255,0.4)">Value For Money</span>
+                    </a>
+                    <p class="footer-desc">
+                        Nutrigo India Animal Feed is dedicated to delivering scientifically formulated poultry and livestock nutrition products to maximize farm productivity, weight gain, and farmer profits across India.
+                    </p>
+                    <div class="footer-socials">
+                        <a href="#" class="social-icon"><i data-lucide="facebook" style="width: 18px; height: 18px;"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="instagram" style="width: 18px; height: 18px;"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="twitter" style="width: 18px; height: 18px;"></i></a>
+                        <a href="#" class="social-icon"><i data-lucide="linkedin" style="width: 18px; height: 18px;"></i></a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="/products-page">Product Catalog</a></li>
+                        <li><a href="/customers-page">Customer Reviews</a></li>
+                        <li><a href="/about-page">About Nutrigo</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Business</h3>
+                    <ul class="footer-links">
+                        <li><a href="/inquiry-page">Send Inquiry</a></li>
+                        <li><a href="/dealer-page">Dealer Registration</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="footer-contact-info">
+                        <div class="footer-contact-item">
+                            <i data-lucide="map-pin" style="width: 18px; height: 18px; color: var(--primary-orange);"></i>
+                            <span>
+                                <strong>Nutrigo India Animal Feed</strong><br>
+                                Gate No. 268, Shindewadi,<br>
+                                Opp. Capsul Associated Company,<br>
+                                Shirval, Tal. Khandala,<br>
+                                Dist. Satara, Maharashtra – 412801
+                            </span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i data-lucide="phone" style="width: 16px; height: 16px; color: var(--primary-orange);"></i>
+                            <span>+91 95613 29416</span>
+                        </div>
+                        <div class="footer-contact-item">
+                            <i data-lucide="mail" style="width: 16px; height: 16px; color: var(--primary-orange);"></i>
+                            <span>info@nutrigoindia.com</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2026 Nutrigo India Animal Feed. All Rights Reserved. | Value For Money</p>
+                <p style="color: rgba(255,255,255,0.4)">Developed for premium livestock nutrition excellence</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-cta-container">
+        <!-- Call Button -->
+        <a href="tel:+919561329416" class="floating-btn floating-phone" title="Call Now">
+            <i data-lucide="phone" style="width: 24px; height: 24px;"></i>
+        </a>
+        <!-- WhatsApp Button -->
+        <a href="https://wa.me/919561329416?text=Hello%20Nutrigo%20Team,%20I%20would%20like%20to%20know%20more%20about%20your%20animal%20feed%20products." target="_blank" class="floating-btn floating-whatsapp" title="WhatsApp Chat">
+            <i data-lucide="message-circle" style="width: 26px; height: 26px;"></i>
+        </a>
+    </div>
+
+    <!-- UI Logic Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Active Navigation Highlight
+        function highlightNav() {
+            const path = window.location.pathname;
+            const linkMap = {
+                "/": "nav-home",
+                "/products-page": "nav-products",
+                "/customers-page": "nav-customers",
+                "/about-page": "nav-about",
+                "/inquiry-page": "nav-inquiry",
+                "/dealer-page": "nav-dealer"
+            };
+            const activeId = linkMap[path];
+            if (activeId) {
+                const el = document.getElementById(activeId);
+                if (el) el.classList.add("active");
+            }
+        }
+
+        // Mobile Drawer toggle
+        function toggleDrawer() {
+            const drawer = document.getElementById("mobile-drawer");
+            const overlay = document.getElementById("drawer-overlay");
+            drawer.classList.toggle("open");
+            overlay.classList.toggle("active");
+        }
+
+        // Toast alert system
+        function showToast(message, type = "success") {
+            const container = document.getElementById("toast-container");
+            const toast = document.createElement("div");
+            toast.className = `toast ${type}`;
+            
+            let iconName = "check-circle";
+            if (type === "error") iconName = "alert-circle";
+            if (type === "warning") iconName = "alert-triangle";
+            
+            toast.innerHTML = `
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <i data-lucide="${iconName}" style="width: 20px; height: 20px; color: ${type === 'error' ? 'red' : type === 'warning' ? 'var(--primary-orange)' : 'var(--primary-green)'};"></i>
+                    <span class="toast-message">${message}</span>
+                </div>
+                <button class="toast-close" onclick="this.parentElement.remove()">&times;</button>
+            `;
+
+            container.appendChild(toast);
+            lucide.createIcons();
+
+            setTimeout(() => {
+                toast.style.animation = "fadeOut 0.3s ease forwards";
+                setTimeout(() => toast.remove(), 300);
+            }, 5000);
+        }
+
+        // Scroll animation handler (revealing elements on scroll)
+        function revealElements() {
+            const reveals = document.querySelectorAll(".reveal");
+            for (let i = 0; i < reveals.length; i++) {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveals[i].getBoundingClientRect().top;
+                const elementVisible = 100;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+
+        window.addEventListener("scroll", revealElements);
+        
+        document.addEventListener("DOMContentLoaded", () => {
+            highlightNav();
+            // Initial reveal check
+            setTimeout(revealElements, 300);
+        });
+    </script>
+</body>
+</html>

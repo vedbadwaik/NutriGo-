@@ -1,0 +1,811 @@
+{% extends "base.html" %}
+
+{% block title %}Customer Success Stories & Testimonials | Nutrigo India Animal Feed{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Carousel Section Styles */
+    .carousel-section {
+        background: linear-gradient(135deg, var(--bg-orange-light) 0%, rgba(255,255,255,1) 100%);
+        padding: 5rem 2rem;
+        position: relative;
+        text-align: center;
+    }
+
+    .carousel-wrapper {
+        max-width: 800px;
+        margin: 0 auto;
+        overflow: hidden;
+        position: relative;
+        padding: 2rem 0;
+    }
+
+    .carousel-track {
+        display: flex;
+        transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        width: 100%;
+    }
+
+    .carousel-slide {
+        min-width: 100%;
+        flex-shrink: 0;
+        box-sizing: border-box;
+        padding: 0 1rem;
+    }
+
+    .testimonial-hero-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 3.5rem 3rem;
+        box-shadow: var(--shadow-lg);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 1.5rem;
+        min-height: 420px; /* Fixed height to prevent layout shifts */
+        transition: var(--transition);
+        position: relative;
+    }
+
+    .testimonial-hero-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 25px 60px rgba(46, 139, 87, 0.12);
+    }
+
+    .quote-icon {
+        color: var(--primary-orange);
+        opacity: 0.15;
+    }
+
+    .testimonial-text {
+        font-size: 1.35rem;
+        line-height: 1.6;
+        color: #1A3020;
+        font-family: 'Outfit', sans-serif;
+        font-style: italic;
+        text-align: center;
+        max-width: 680px;
+    }
+
+    .stars-display {
+        display: flex;
+        justify-content: center; /* Center-align the stars */
+        gap: 0.25rem;
+        color: #FFB300;
+    }
+
+    .farmer-profile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .farmer-avatar {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--primary-green);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .farmer-name {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #1A3020;
+    }
+
+    .farmer-meta {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-weight: 600;
+    }
+
+    .carousel-dots {
+        display: flex;
+        justify-content: center;
+        gap: 0.5rem;
+        margin-top: 1.5rem;
+    }
+
+    .carousel-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: #CBD5E0;
+        border: none;
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .carousel-dot.active {
+        background: var(--primary-green);
+        transform: scale(1.2);
+    }
+
+    /* Success Stories Grid */
+    .stories-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+    }
+
+    .story-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2.5rem 2rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        align-items: center; /* Center-align form layout contents */
+        justify-content: space-between;
+        gap: 1.25rem;
+        min-height: 320px; /* Consistent height */
+        text-align: center; /* Center review text */
+        transition: var(--transition);
+    }
+
+    .story-card:hover {
+        transform: translateY(-5px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(46, 139, 87, 0.15);
+    }
+
+    .story-header {
+        display: flex;
+        flex-direction: column; /* Vertical stack for perfect center-alignment */
+        align-items: center;
+        gap: 0.75rem;
+        text-align: center;
+    }
+
+    .story-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid var(--primary-orange);
+    }
+
+    .story-feedback {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        font-style: italic;
+        line-height: 1.6;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    /* Gallery Styles */
+    .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        grid-auto-rows: 240px;
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .gallery-item {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        border: 1px solid var(--border);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .gallery-item::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(to top, rgba(26, 40, 30, 0.85) 0%, rgba(26, 40, 30, 0.15) 60%);
+        opacity: 0;
+        transition: var(--transition);
+    }
+
+    .gallery-item:hover {
+        transform: scale(1.03);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .gallery-item:hover::after {
+        opacity: 1;
+    }
+
+    .gallery-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: var(--transition);
+    }
+
+    .gallery-caption {
+        position: absolute;
+        bottom: -100px;
+        left: 0;
+        width: 100%;
+        padding: 1.25rem;
+        color: var(--white);
+        z-index: 10;
+        transition: var(--transition);
+        font-family: 'Outfit', sans-serif;
+        text-align: center;
+    }
+
+    .gallery-item:hover .gallery-caption {
+        bottom: 0;
+    }
+
+    .gallery-caption-title {
+        font-size: 1.05rem;
+        font-weight: 700;
+    }
+
+    /* View More Button Container */
+    .gallery-actions {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+        margin-top: 1rem;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(10, 20, 14, 0.95);
+        z-index: 5000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+    }
+
+    .lightbox-modal.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .lightbox-content {
+        max-width: 90%;
+        max-height: 80%;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+
+    .lightbox-img {
+        max-width: 100%;
+        max-height: 75vh;
+        border-radius: var(--radius-sm);
+        border: 4px solid var(--white);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+    }
+
+    .lightbox-title {
+        color: var(--white);
+        font-size: 1.2rem;
+        font-family: 'Outfit', sans-serif;
+        text-align: center;
+    }
+
+    .lightbox-close {
+        position: absolute;
+        top: -3.5rem;
+        right: 0;
+        background: none;
+        border: none;
+        color: var(--white);
+        cursor: pointer;
+        transition: var(--transition);
+    }
+
+    .lightbox-close:hover {
+        transform: scale(1.1);
+    }
+
+    /* Staggered animation classes */
+    .gallery-item.hidden {
+        display: none !important;
+    }
+
+    @media (max-width: 992px) {
+        .stories-grid {
+            grid-template-columns: repeat(2, 1fr);
+        }
+        .testimonial-hero-card {
+            min-height: 480px;
+        }
+    }
+
+    @media (max-width: 768px) {
+        .stories-grid {
+            grid-template-columns: 1fr;
+        }
+        .testimonial-hero-card {
+            padding: 2rem 1.5rem;
+            min-height: 460px;
+        }
+        .testimonial-text {
+            font-size: 1.15rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Carousel Testimonial Header -->
+    <div class="carousel-section">
+        <div class="section-container" style="gap: 1rem;">
+            <div class="section-header reveal">
+                <span class="section-tag">Trust & Results</span>
+                <h1 class="section-title">Farmer Success Stories</h1>
+                <p class="section-subtitle">Real results from farms across India who trust Nutrigo for their poultry and livestock nutrition.</p>
+            </div>
+            
+            <div class="carousel-wrapper reveal">
+                <div class="carousel-track" id="carousel-track">
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide">
+                        <div class="testimonial-hero-card">
+                            <i data-lucide="quote" class="quote-icon" style="width: 48px; height: 48px;"></i>
+                            <p class="testimonial-text">"Nutrigo feed has significantly improved bird growth and feed conversion. FCR went down from 1.62 to 1.48 in our Satara batch. Highly recommended."</p>
+                            <div class="stars-display">
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                            </div>
+                            <div class="farmer-profile">
+                                <img src="/static/images/feed-image-19.jpeg" alt="Ramesh Patil" class="farmer-avatar" onerror="this.src='https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=150&h=150&q=80'">
+                                <span class="farmer-name">Ramesh Patil</span>
+                                <span class="farmer-meta">Poultry Farmer – Satara</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide">
+                        <div class="testimonial-hero-card">
+                            <i data-lucide="quote" class="quote-icon" style="width: 48px; height: 48px;"></i>
+                            <p class="testimonial-text">"Excellent quality feed and timely delivery. Farm performance has improved consistently. Our eggshell strength is outstanding now."</p>
+                            <div class="stars-display">
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                            </div>
+                            <div class="farmer-profile">
+                                <img src="/static/images/feed-image-20.jpeg" alt="Anil Jadhav" class="farmer-avatar" onerror="this.src='https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=150&h=150&q=80'">
+                                <span class="farmer-name">Anil Jadhav</span>
+                                <span class="farmer-meta">Farm Owner – Pune</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide">
+                        <div class="testimonial-hero-card">
+                            <i data-lucide="quote" class="quote-icon" style="width: 48px; height: 48px;"></i>
+                            <p class="testimonial-text">"Customers repeatedly ask for Nutrigo products because of their quality and results. As a dealer, my sales have doubled."</p>
+                            <div class="stars-display">
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                                <i data-lucide="star" style="fill: currentColor; width: 18px; height: 18px;"></i>
+                            </div>
+                            <div class="farmer-profile">
+                                <img src="/static/images/feed-image-21.jpeg" alt="Vikram Shinde" class="farmer-avatar" onerror="this.src='https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=150&h=150&q=80'">
+                                <span class="farmer-name">Vikram Shinde</span>
+                                <span class="farmer-meta">Nutrigo Dealer</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Dot navigation -->
+                <div class="carousel-dots" id="carousel-dots">
+                    <button class="carousel-dot active" onclick="setSlide(0)"></button>
+                    <button class="carousel-dot" onclick="setSlide(1)"></button>
+                    <button class="carousel-dot" onclick="setSlide(2)"></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Stories Grid -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Reviews</span>
+                <h2 class="section-title" style="text-align: center;">What Our Clients Say</h2>
+                <p class="section-subtitle" style="text-align: center;">Real feedback from broiler farmers, layer operators, and animal nutrition distributors.</p>
+            </div>
+            
+            <div class="stories-grid">
+                <!-- Card 1 -->
+                <div class="story-card reveal">
+                    <div class="story-header">
+                        <img src="/static/images/feed-image-22.jpeg" alt="Suresh Pawar" class="story-avatar" onerror="this.src='https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=80&h=80&q=80'">
+                        <h4 class="farmer-name">Suresh Pawar</h4>
+                        <span class="farmer-meta">Broiler Farmer</span>
+                    </div>
+                    <div class="stars-display">
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                    </div>
+                    <p class="story-feedback">
+                        "One of the most reliable feed brands we have used. The broiler starter feed gives our chicks a robust, disease-resistant early boost."
+                    </p>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="story-card reveal" style="transition-delay: 100ms;">
+                    <div class="story-header">
+                        <img src="/static/images/feed-image-23.jpeg" alt="Mahesh Deshmukh" class="story-avatar" onerror="this.src='https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=80&h=80&q=80'">
+                        <h4 class="farmer-name">Mahesh Deshmukh</h4>
+                        <span class="farmer-meta">Farm Manager</span>
+                    </div>
+                    <div class="stars-display">
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                    </div>
+                    <p class="story-feedback">
+                        "Great support team and excellent product consistency. The weight gains are predictable, allowing us to manage costs better."
+                    </p>
+                </div>
+                
+                <!-- Card 3 -->
+                <div class="story-card reveal" style="transition-delay: 200ms;">
+                    <div class="story-header">
+                        <img src="/static/images/feed-image-24.jpeg" alt="Prakash More" class="story-avatar" onerror="this.src='https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=80&h=80&q=80'">
+                        <h4 class="farmer-name">Prakash More</h4>
+                        <span class="farmer-meta">Distributor</span>
+                    </div>
+                    <div class="stars-display">
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                        <i data-lucide="star" style="fill: currentColor; width: 14px; height: 14px;"></i>
+                    </div>
+                    <p class="story-feedback">
+                        "Nutrigo has become one of our best-selling feed brands. Dealers are constantly asking for stocks. The branding and packaging are excellent."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Masonry Image Gallery -->
+    <section class="section-green">
+        <div class="section-container">
+            <div class="section-header reveal">
+                <span class="section-tag">Gallery</span>
+                <h2 class="section-title" style="text-align: center;">Farm & Operations Gallery</h2>
+                <p class="section-subtitle" style="text-align: center;">Real-life glimpses of poultry farms, feed deliveries, and farming operations using Nutrigo Animal Feed.</p>
+            </div>
+            
+            <div class="gallery-grid" id="gallery-grid">
+                <!-- Row 1 (Initially Visible - 12 Images) -->
+                <div class="gallery-item reveal" onclick="openLightbox('/static/images/feed-image-1.jpeg', 'Premium Nutrigo Animal Feed Bag')">
+                    <img src="/static/images/feed-image-1.jpeg" alt="Premium Feed Bag" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Packaging</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 50ms;" onclick="openLightbox('/static/images/feed-image-2.jpeg', 'Nutrigo Broiler Feed Distribution')">
+                    <img src="/static/images/feed-image-2.jpeg" alt="Broiler Feed Distribution" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Product Distribution</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 100ms;" onclick="openLightbox('/static/images/feed-image-3.jpeg', 'Poultry Farm Feeding Operations')">
+                    <img src="/static/images/feed-image-3.jpeg" alt="Poultry Farm Feeding" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Poultry Farms</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 150ms;" onclick="openLightbox('/static/images/feed-image-4.jpeg', 'Automated Feed Mill Plant')">
+                    <img src="/static/images/feed-image-4.jpeg" alt="Automated Feed Mill" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Farm Operations</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 200ms;" onclick="openLightbox('/static/images/feed-image-5.jpeg', 'Cattle Livestock Feed Supply')">
+                    <img src="/static/images/feed-image-5.jpeg" alt="Cattle Feed Supply" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Livestock Farming</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 250ms;" onclick="openLightbox('/static/images/feed-image-6.jpeg', 'High Quality Grains Inspection')">
+                    <img src="/static/images/feed-image-6.jpeg" alt="Quality Grains" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Quality Control</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 300ms;" onclick="openLightbox('/static/images/feed-image-7.jpeg', 'Nutrigo Delivery Truck Loading')">
+                    <img src="/static/images/feed-image-7.jpeg" alt="Delivery Truck" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Delivery</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 350ms;" onclick="openLightbox('/static/images/feed-image-8.jpeg', 'Broiler Poultry Health Check')">
+                    <img src="/static/images/feed-image-8.jpeg" alt="Poultry Vigor" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Chicks Feeding</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 400ms;" onclick="openLightbox('/static/images/feed-image-9.jpeg', 'Layer Hen Egg Production')">
+                    <img src="/static/images/feed-image-9.jpeg" alt="Layer Hen Eggs" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Egg Production</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 450ms;" onclick="openLightbox('/static/images/feed-image-10.jpeg', 'Healthy Poultry Farm Operations')">
+                    <img src="/static/images/feed-image-10.jpeg" alt="Poultry Farm" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Poultry Farms</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 500ms;" onclick="openLightbox('/static/images/feed-image-11.jpeg', 'Fresh Feed Delivery At Satara Farm')">
+                    <img src="/static/images/feed-image-11.jpeg" alt="Feed Delivery" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Delivery</span></div>
+                </div>
+
+                <div class="gallery-item reveal" style="transition-delay: 550ms;" onclick="openLightbox('/static/images/feed-image-12.jpeg', 'Premium Automated Feed Production')">
+                    <img src="/static/images/feed-image-12.jpeg" alt="Manufacturing" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Farm Operations</span></div>
+                </div>
+
+                <!-- Row 2 (Initially Hidden - 27 Images Loaded dynamically) -->
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-13.jpeg', 'Healthy Chicks Feeding on Starter Crumbs')">
+                    <img src="/static/images/feed-image-13.jpeg" alt="Chicks Feeding" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Chicks Feeding</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-14.jpeg', 'Cattle & Dairy Farms Nutrition Supply')">
+                    <img src="/static/images/feed-image-14.jpeg" alt="Livestock Farming" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Livestock Farming</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-15.jpeg', 'Secure Feed Distribution Warehousing')">
+                    <img src="/static/images/feed-image-15.jpeg" alt="Distribution" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Product Distribution</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-16.jpeg', 'Egg Layer Birds Vigor Nutrition')">
+                    <img src="/static/images/feed-image-16.jpeg" alt="Poultry Vigor" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Poultry Vigor</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-17.jpeg', 'Clean Feed Bag Warehouses')">
+                    <img src="/static/images/feed-image-17.jpeg" alt="Feed Storage" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Storage</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-18.jpeg', 'Dairy Cattle Nutrition Operations')">
+                    <img src="/static/images/feed-image-18.jpeg" alt="Cattle Nutrition" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Cattle Nutrition</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-19.jpeg', 'Ramesh Patils Poultry Farm')">
+                    <img src="/static/images/feed-image-19.jpeg" alt="Farmer Ramesh" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Poultry Farms</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-20.jpeg', 'Anil Jadhavs Dairy Farm')">
+                    <img src="/static/images/feed-image-20.jpeg" alt="Farmer Anil" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Dairy Farms</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-21.jpeg', 'Nutrigo Authorized Dealership')">
+                    <img src="/static/images/feed-image-21.jpeg" alt="Dealer Shinde" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Partnership</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-22.jpeg', 'Broiler Growth Management')">
+                    <img src="/static/images/feed-image-22.jpeg" alt="Broiler Growth" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Poultry Farms</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-23.jpeg', 'Modern Poultry Farm Ventilation')">
+                    <img src="/static/images/feed-image-23.jpeg" alt="Ventilation System" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Farm Operations</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-24.jpeg', 'Feed Quality Testing Lab')">
+                    <img src="/static/images/feed-image-24.jpeg" alt="Quality Lab" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Quality Control</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-25.jpeg', 'Steam Pellet Extrusion Mill')">
+                    <img src="/static/images/feed-image-25.jpeg" alt="Factory Operations" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Factory Operations</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-26.jpeg', 'Agro-Feed Transit Loading')">
+                    <img src="/static/images/feed-image-26.jpeg" alt="Bulk Feed Loading" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Bulk Loading</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-27.jpeg', 'Farmer Field Consultation Visits')">
+                    <img src="/static/images/feed-image-27.jpeg" alt="Field Support" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Field Support</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-28.jpeg', 'Laboratory Quality Inspections')">
+                    <img src="/static/images/feed-image-28.jpeg" alt="Quality Inspection" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Quality Inspection</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-29.jpeg', 'Uniform Packing and Stitching')">
+                    <img src="/static/images/feed-image-29.jpeg" alt="Feed Packaging" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Packaging</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-30.jpeg', 'Layer Hen Feed Slots')">
+                    <img src="/static/images/feed-image-30.jpeg" alt="Layer Feeding" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Layer Feeding</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-31.jpeg', 'High Milk Yield Cattle Feeding')">
+                    <img src="/static/images/feed-image-31.jpeg" alt="Dairy Cattle" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Dairy Cattle</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-32.jpeg', 'Nutrient Mix Dispenser')">
+                    <img src="/static/images/feed-image-32.jpeg" alt="Feed Mixers" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Mixers</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-33.jpeg', 'Stock Delivery Racks')">
+                    <img src="/static/images/feed-image-33.jpeg" alt="Transit Supplies" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Transit Supplies</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-34.jpeg', 'Chicks Growth Vigor Study')">
+                    <img src="/static/images/feed-image-34.jpeg" alt="Poultry Quality Check" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Chicks Growth Check</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-35.jpeg', 'Veterinary Nutrition Trials')">
+                    <img src="/static/images/feed-image-35.jpeg" alt="Feed Trials" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Feed Trials</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-36.jpeg', 'Moisture-Controlled Warehouses')">
+                    <img src="/static/images/feed-image-36.jpeg" alt="Dry Storage" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Dry Storage</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-37.jpeg', 'Shirwal Dispatch Station')">
+                    <img src="/static/images/feed-image-37.jpeg" alt="Dispatch Route" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Dispatch Route</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-38.jpeg', 'Dealer Warehouse Stocking')">
+                    <img src="/static/images/feed-image-38.jpeg" alt="Retail Distribution" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Retail Stocks</span></div>
+                </div>
+
+                <div class="gallery-item hidden" onclick="openLightbox('/static/images/feed-image-39.jpeg', 'High FCR Yield Farmer Success')">
+                    <img src="/static/images/feed-image-39.jpeg" alt="Satisfied Customer" loading="lazy">
+                    <div class="gallery-caption"><span class="gallery-caption-title">Success Outcomes</span></div>
+                </div>
+            </div>
+
+            <!-- View More Button -->
+            <div class="gallery-actions" id="gallery-actions">
+                <button class="btn btn-orange" id="view-more-btn" onclick="showAllGalleryItems()">
+                    <i data-lucide="grid" style="width: 18px; height: 18px;"></i>
+                    <span>View More Images</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fullscreen Lightbox Modal -->
+    <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <button class="lightbox-close" onclick="closeLightbox()">
+                <i data-lucide="x" style="width: 36px; height: 36px;"></i>
+            </button>
+            <img src="" alt="" class="lightbox-img" id="lightbox-img">
+            <span class="lightbox-title" id="lightbox-title"></span>
+        </div>
+    </div>
+
+    <!-- Carousel & Lightbox Logic Scripts -->
+    <script>
+        // Carousel Slider
+        let activeIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.carousel-dot');
+        const track = document.getElementById('carousel-track');
+        
+        function setSlide(index) {
+            activeIndex = index;
+            track.style.transform = `translateX(-${index * 100}%)`;
+            
+            dots.forEach(dot => dot.classList.remove('active'));
+            dots[index].classList.add('active');
+        }
+
+        // Auto sliding testimonials every 6 seconds
+        let autoSlideInterval = setInterval(() => {
+            let nextIndex = (activeIndex + 1) % slides.length;
+            setSlide(nextIndex);
+        }, 6000);
+
+        // Reset slide interval on manual clicks
+        document.getElementById('carousel-dots').addEventListener('click', () => {
+            clearInterval(autoSlideInterval);
+        });
+
+        // Lightbox Handler
+        function openLightbox(imgSrc, titleText) {
+            const modal = document.getElementById('lightbox-modal');
+            const img = document.getElementById('lightbox-img');
+            const title = document.getElementById('lightbox-title');
+            
+            img.src = imgSrc;
+            title.innerText = titleText;
+            
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // stop background scroll
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto'; // enable scroll
+        }
+
+        // View More Gallery Loader
+        function showAllGalleryItems() {
+            const hiddenItems = document.querySelectorAll('.gallery-item.hidden');
+            
+            hiddenItems.forEach((item, index) => {
+                // Remove hidden class to display block in grid
+                item.classList.remove('hidden');
+                
+                // Add CSS for fade-in effect smoothly
+                item.style.opacity = 0;
+                item.style.transform = 'translateY(25px)';
+                
+                setTimeout(() => {
+                    item.style.transition = 'opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1)';
+                    item.style.opacity = 1;
+                    item.style.transform = 'translateY(0)';
+                }, index * 60); // Staggered delay for high premium polish
+            });
+
+            // Hide the View More button
+            document.getElementById('view-more-btn').style.display = 'none';
+            
+            // Re-trigger reveal elements check to make sure they display cleanly
+            if (typeof revealElements === 'function') {
+                setTimeout(revealElements, 100);
+            }
+        }
+    </script>
+{% endblock %}

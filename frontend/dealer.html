@@ -1,0 +1,456 @@
+{% extends "base.html" %}
+
+{% block title %}Become a Dealer / Distributor | Nutrigo India Animal Feed Partnership{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Dealer Banner */
+    .dealer-banner {
+        background: linear-gradient(135deg, var(--bg-green-light) 0%, rgba(255,255,255,1) 100%);
+        padding: 5rem 2rem 3rem 2rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Split Section Layout */
+    .dealer-split {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    /* Benefits Column */
+    .benefits-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .benefit-item-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        gap: 1.25rem;
+        align-items: flex-start;
+        transition: var(--transition);
+    }
+
+    .benefit-item-card:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--shadow-md);
+        border-color: rgba(46, 139, 87, 0.15);
+    }
+
+    .benefit-card-icon {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: var(--bg-orange-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-orange);
+        flex-shrink: 0;
+    }
+
+    .benefit-item-card:nth-child(even) .benefit-card-icon {
+        background: var(--bg-green-light);
+        color: var(--primary-green);
+    }
+
+    .benefit-card-content h3 {
+        font-size: 1.2rem;
+        margin-bottom: 0.5rem;
+        color: #1A3020;
+    }
+
+    .benefit-card-content p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Form Panel Card */
+    .dealer-form-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .form-title {
+        font-size: 1.75rem;
+        color: #1A3020;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+
+    .form-group-full {
+        grid-column: 1 / -1;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-main);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control {
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid rgba(46, 139, 87, 0.12);
+        border-radius: var(--radius-sm);
+        background: rgba(240, 243, 240, 0.4);
+        outline: none;
+        transition: var(--transition);
+        color: var(--text-main);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-green);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    /* Modal Overlay Popup */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 5000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .success-modal {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        width: 90%;
+        max-width: 460px;
+        padding: 3rem 2.5rem;
+        box-shadow: var(--shadow-lg);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        animation: scaleUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .success-icon-outer {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--bg-green-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .modal-title {
+        font-size: 1.6rem;
+        color: #1A3020;
+    }
+
+    .modal-desc {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    @keyframes scaleUp {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .dealer-split {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .dealer-form-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Dealer Banner -->
+    <div class="dealer-banner">
+        <div class="banner-container">
+            <span class="section-tag">Partnership</span>
+            <h1 class="section-title">Become a Nutrigo Dealer</h1>
+            <p class="section-subtitle" style="margin: 0 auto; max-width: 600px;">
+                Expand your agricultural retail business. Partner with Maharashtra's growing poultry feed brand and supply "Value For Money" nutrition products.
+            </p>
+        </div>
+    </div>
+
+    <!-- Split Section -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="dealer-split">
+                <!-- Benefits List -->
+                <div class="benefits-panel reveal">
+                    <span class="section-tag" style="align-self: flex-start;">Benefits</span>
+                    <h2 class="section-title" style="font-size: 2.2rem; line-height: 1.2;">Why Partner with Nutrigo?</h2>
+                    
+                    <!-- Benefit 1 -->
+                    <div class="benefit-item-card">
+                        <div class="benefit-card-icon">
+                            <i data-lucide="trending-up" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div class="benefit-card-content">
+                            <h3>Strong Product Demand</h3>
+                            <p>Our feed formulations have proven field results, which translates to repeating orders from dairy and poultry farmers.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="benefit-item-card">
+                        <div class="benefit-card-icon">
+                            <i data-lucide="dollar-sign" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div class="benefit-card-content">
+                            <h3>Attractive Margins</h3>
+                            <p>Get high wholesale discount structures and credit terms, ensuring a highly profitable business return on investment.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="benefit-item-card">
+                        <div class="benefit-card-icon">
+                            <i data-lucide="megaphone" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div class="benefit-card-content">
+                            <h3>Marketing Support</h3>
+                            <p>We supply brochures, shop signs, banners, and digital marketing leads in your taluka/district directory.</p>
+                        </div>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="benefit-item-card">
+                        <div class="benefit-card-icon">
+                            <i data-lucide="truck" style="width: 24px; height: 24px;"></i>
+                        </div>
+                        <div class="benefit-card-content">
+                            <h3>Reliable Supply Chain</h3>
+                            <p>Our logistics network handles weekly dispatch schedules direct to your warehouse, eliminating feed stockout delays.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="dealer-form-card reveal" style="transition-delay: 200ms;">
+                    <h3 class="form-title">Dealer Application Form</h3>
+                    <p class="form-subtitle">Submit details about your retail business profile to start dealership review.</p>
+                    
+                    <form id="dealer-form" onsubmit="submitDealer(event)">
+                        <div class="form-grid">
+                            <!-- Business Name -->
+                            <div class="form-group form-group-full">
+                                <label for="business_name" class="form-label">Business / Shop Name *</label>
+                                <input type="text" id="business_name" name="business_name" class="form-control" placeholder="e.g. Patil Agro Agencies" required>
+                            </div>
+                            
+                            <!-- Contact Person -->
+                            <div class="form-group">
+                                <label for="contact_person" class="form-label">Contact Person Name *</label>
+                                <input type="text" id="contact_person" name="contact_person" class="form-control" placeholder="Enter name" required>
+                            </div>
+                            
+                            <!-- Mobile Number -->
+                            <div class="form-group">
+                                <label for="mobile" class="form-label">Mobile Number *</label>
+                                <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="form-group form-group-full">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="yourname@gmail.com">
+                            </div>
+
+                            <!-- City -->
+                            <div class="form-group">
+                                <label for="city" class="form-label">City/Town *</label>
+                                <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Shirwal" required>
+                            </div>
+
+                            <!-- State -->
+                            <div class="form-group">
+                                <label for="state" class="form-label">State *</label>
+                                <select id="state" name="state" class="form-control" required>
+                                    <option value="Maharashtra" selected>Maharashtra</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Years in Business -->
+                            <div class="form-group">
+                                <label for="years_in_business" class="form-label">Years in Agro Business</label>
+                                <input type="text" id="years_in_business" name="years_in_business" class="form-control" placeholder="e.g. 5 Years">
+                            </div>
+
+                            <!-- Distribution Coverage Area -->
+                            <div class="form-group">
+                                <label for="distribution_area" class="form-label">Distribution Coverage Area</label>
+                                <input type="text" id="distribution_area" name="distribution_area" class="form-control" placeholder="e.g. Satara District">
+                            </div>
+
+                            <!-- Current Brands Handled -->
+                            <div class="form-group form-group-full">
+                                <label for="current_brands" class="form-label">Current Animal Feed Brands Handled</label>
+                                <input type="text" id="current_brands" name="current_brands" class="form-control" placeholder="e.g. Cargill, Godrej (or None)">
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-group form-group-full">
+                                <label for="message" class="form-label">Message / Partnership Details</label>
+                                <textarea id="message" name="message" class="form-control" placeholder="Describe your sales plan or ask questions..."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group form-group-full">
+                                <button type="submit" class="btn btn-orange btn-submit" id="submit-btn">
+                                    <i data-lucide="handshake" style="width: 18px; height: 18px;"></i>
+                                    <span>Become a Nutrigo Dealer</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal Overlay -->
+    <div class="modal-overlay" id="success-modal-overlay" onclick="closeModal()">
+        <div class="success-modal" onclick="event.stopPropagation()">
+            <div class="success-icon-outer">
+                <i data-lucide="check" style="width: 48px; height: 48px; stroke-width: 3;"></i>
+            </div>
+            <h3 class="modal-title">Application Sent!</h3>
+            <p class="modal-desc">
+                Thank you! Our dealership coordination team will review your profile and contact you shortly.
+            </p>
+            <button class="btn btn-orange" style="min-width: 140px;" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Form Submit JavaScript Handler -->
+    <script>
+        async function submitDealer(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById("submit-btn");
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Submitting...</span>`;
+            
+            const form = document.getElementById("dealer-form");
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch("/api/dealer-enquiries", {
+                    method: "POST",
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showToast("Dealer application submitted!", "success");
+                    openModal();
+                    form.reset();
+                } else {
+                    showToast(result.message || "Something went wrong.", "error");
+                }
+            } catch (error) {
+                console.error("Submit error", error);
+                showToast("Network error. Please try again.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById("success-modal-overlay");
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("success-modal-overlay");
+            modal.classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+    </script>
+{% endblock %}

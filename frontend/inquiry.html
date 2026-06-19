@@ -1,0 +1,473 @@
+{% extends "base.html" %}
+
+{% block title %}Contact & Product Inquiry | Nutrigo India Animal Feed Lead Form{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Inquiry Page Banner */
+    .inquiry-banner {
+        background: linear-gradient(135deg, var(--bg-orange-light) 0%, rgba(255,255,255,1) 100%);
+        padding: 4.5rem 2rem 3rem 2rem;
+        text-align: center;
+        border-bottom: 1px solid var(--border);
+    }
+
+    /* Dual Column Layout */
+    .inquiry-split {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 4rem;
+        align-items: start;
+    }
+
+    /* Info Column */
+    .contact-info-panel {
+        display: flex;
+        flex-direction: column;
+        gap: 2.25rem;
+    }
+
+    .contact-card-box {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        padding: 2rem;
+        box-shadow: var(--shadow-sm);
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+    }
+
+    .contact-box-item {
+        display: flex;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+
+    .contact-box-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--bg-green-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        flex-shrink: 0;
+    }
+
+    .contact-box-text h4 {
+        font-size: 1.1rem;
+        margin-bottom: 0.25rem;
+        color: #1A3020;
+    }
+
+    .contact-box-text p {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        line-height: 1.5;
+    }
+
+    /* Map Box */
+    .map-box {
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 1px solid var(--border);
+        box-shadow: var(--shadow-sm);
+        height: 280px;
+    }
+
+    .map-box iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+    }
+
+    /* Form Column */
+    .inquiry-form-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-lg);
+        padding: 3rem;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .form-title {
+        font-size: 1.75rem;
+        color: #1A3020;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-subtitle {
+        color: var(--text-muted);
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+    }
+
+    .form-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+
+    .form-group-full {
+        grid-column: 1 / -1;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .form-label {
+        font-size: 0.85rem;
+        font-weight: 700;
+        color: var(--text-main);
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    .form-control {
+        font-family: inherit;
+        font-size: 0.95rem;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid rgba(46, 139, 87, 0.12);
+        border-radius: var(--radius-sm);
+        background: rgba(240, 243, 240, 0.4);
+        outline: none;
+        transition: var(--transition);
+        color: var(--text-main);
+    }
+
+    .form-control:focus {
+        border-color: var(--primary-green);
+        background: var(--white);
+        box-shadow: 0 0 0 4px rgba(46, 139, 87, 0.1);
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+    }
+
+    .btn-submit {
+        width: 100%;
+        margin-top: 1.5rem;
+    }
+
+    /* Modal Overlay Popup */
+    .modal-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 5000;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        backdrop-filter: blur(4px);
+    }
+
+    .modal-overlay.active {
+        display: flex;
+        opacity: 1;
+    }
+
+    .success-modal {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        width: 90%;
+        max-width: 460px;
+        padding: 3rem 2.5rem;
+        box-shadow: var(--shadow-lg);
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.5rem;
+        animation: scaleUp 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    }
+
+    .success-icon-outer {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: var(--bg-green-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary-green);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .modal-title {
+        font-size: 1.6rem;
+        color: #1A3020;
+    }
+
+    .modal-desc {
+        color: var(--text-muted);
+        font-size: 1rem;
+        line-height: 1.5;
+    }
+
+    @keyframes scaleUp {
+        from {
+            transform: scale(0.8);
+            opacity: 0;
+        }
+        to {
+            transform: scale(1);
+            opacity: 1;
+        }
+    }
+
+    @media (max-width: 992px) {
+        .inquiry-split {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .form-grid {
+            grid-template-columns: 1fr;
+        }
+        .inquiry-form-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+    <!-- Inquiry Banner -->
+    <div class="inquiry-banner">
+        <div class="banner-container">
+            <span class="section-tag">Send Inquiry</span>
+            <h1 class="section-title">Get a Feed Quote</h1>
+            <p class="section-subtitle" style="margin: 0 auto; max-width: 600px;">
+                Have questions about our nutritional formulations, bulk pricing, or packaging options? Fill in the form below.
+            </p>
+        </div>
+    </div>
+
+    <!-- Split Section -->
+    <section class="section-white">
+        <div class="section-container">
+            <div class="inquiry-split">
+                <!-- Info Panel -->
+                <div class="contact-info-panel reveal">
+                    <div class="contact-card-box">
+                        <div class="contact-box-item">
+                            <div class="contact-box-icon">
+                                <i data-lucide="map-pin" style="width: 20px; height: 20px;"></i>
+                            </div>
+                            <div class="contact-box-text">
+                                <h4>Factory Address</h4>
+                                <p>
+                                    Gate No. 268, Shindewadi,<br>
+                                    Opp. Capsul Associated Company,<br>
+                                    Shirval, Tal. Khandala,<br>
+                                    Dist. Satara, Maharashtra – 412801
+                                </p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-box-item">
+                            <div class="contact-box-icon" style="background: var(--bg-orange-light); color: var(--primary-orange);">
+                                <i data-lucide="phone" style="width: 20px; height: 20px;"></i>
+                            </div>
+                            <div class="contact-box-text">
+                                <h4>Phone Support</h4>
+                                <p>
+                                    Office: +91 95613 29416<br>
+                                    Sales: +91 95613 29416
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="contact-box-item">
+                            <div class="contact-box-icon">
+                                <i data-lucide="mail" style="width: 20px; height: 20px;"></i>
+                            </div>
+                            <div class="contact-box-text">
+                                <h4>Email Enquiries</h4>
+                                <p>
+                                    info@nutrigoindia.com<br>
+                                    sales@nutrigoindia.com
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Google Maps Iframe -->
+                    <div class="map-box">
+                        <!-- Centered near Shirwal, Satara, Maharashtra -->
+                        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15167.319762117565!2d73.9790400192534!3d18.06649727506927!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc2f50dcf3f99e3%3A0xe54dcf9cfa8c35b!2sShirwal%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1680000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    </div>
+                </div>
+
+                <!-- Form Card -->
+                <div class="inquiry-form-card reveal" style="transition-delay: 200ms;">
+                    <h3 class="form-title">Product Inquiry Form</h3>
+                    <p class="form-subtitle">Fill in details for a customized discount rate quote.</p>
+                    
+                    <form id="inquiry-form" onsubmit="submitInquiry(event)">
+                        <div class="form-grid">
+                            <!-- Full Name -->
+                            <div class="form-group form-group-full">
+                                <label for="name" class="form-label">Full Name *</label>
+                                <input type="text" id="name" name="name" class="form-control" placeholder="Enter your full name" required>
+                            </div>
+                            
+                            <!-- Mobile Number -->
+                            <div class="form-group">
+                                <label for="mobile" class="form-label">Mobile Number *</label>
+                                <input type="tel" id="mobile" name="mobile" class="form-control" placeholder="10-digit mobile" pattern="[0-9]{10}" required>
+                            </div>
+
+                            <!-- Email Address -->
+                            <div class="form-group">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" id="email" name="email" class="form-control" placeholder="yourname@gmail.com">
+                            </div>
+
+                            <!-- City -->
+                            <div class="form-group">
+                                <label for="city" class="form-label">City/Town *</label>
+                                <input type="text" id="city" name="city" class="form-control" placeholder="e.g. Satara" required>
+                            </div>
+
+                            <!-- State -->
+                            <div class="form-group">
+                                <label for="state" class="form-label">State *</label>
+                                <select id="state" name="state" class="form-control" required>
+                                    <option value="Maharashtra" selected>Maharashtra</option>
+                                    <option value="Karnataka">Karnataka</option>
+                                    <option value="Gujarat">Gujarat</option>
+                                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Farm Type -->
+                            <div class="form-group">
+                                <label for="farm_type" class="form-label">Farm Type *</label>
+                                <select id="farm_type" name="farm_type" class="form-control" required>
+                                    <option value="Broiler Poultry">Broiler Poultry</option>
+                                    <option value="Layer Poultry">Layer Poultry</option>
+                                    <option value="Dairy Farm">Dairy Farm</option>
+                                    <option value="Goat/Sheep Farm">Goat/Sheep Farm</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <!-- Product Interested In -->
+                            <div class="form-group">
+                                <label for="product_interested" class="form-label">Product Interested In *</label>
+                                <select id="product_interested" name="product_interested" class="form-control" required>
+                                    <option value="Broiler Starter Feed" {% if product == 'Broiler Starter Feed' %}selected{% endif %}>Broiler Starter Feed</option>
+                                    <option value="Broiler Grower Feed" {% if product == 'Broiler Grower Feed' %}selected{% endif %}>Broiler Grower Feed</option>
+                                    <option value="Broiler Finisher Feed" {% if product == 'Broiler Finisher Feed' %}selected{% endif %}>Broiler Finisher Feed</option>
+                                    <option value="Layer Feed" {% if product == 'Layer Feed' %}selected{% endif %}>Layer Feed</option>
+                                    <option value="Specialized Feed" {% if product == 'Specialized Feed' %}selected{% endif %}>Special Specialized Feed</option>
+                                </select>
+                            </div>
+
+                            <!-- Quantity Requirement -->
+                            <div class="form-group form-group-full">
+                                <label for="quantity" class="form-label">Quantity Requirement (Bags / Tons)</label>
+                                <input type="text" id="quantity" name="quantity" class="form-control" placeholder="e.g. 50 Bags, 10 Tons">
+                            </div>
+
+                            <!-- Message -->
+                            <div class="form-group form-group-full">
+                                <label for="message" class="form-label">Message / Specific Requirements</label>
+                                <textarea id="message" name="message" class="form-control" placeholder="Type your custom requirements here..."></textarea>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="form-group form-group-full">
+                                <button type="submit" class="btn btn-orange btn-submit" id="submit-btn">
+                                    <i data-lucide="send" style="width: 18px; height: 18px;"></i>
+                                    <span>Send Inquiry</span>
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Success Modal Overlay -->
+    <div class="modal-overlay" id="success-modal-overlay" onclick="closeModal()">
+        <div class="success-modal" onclick="event.stopPropagation()">
+            <div class="success-icon-outer">
+                <i data-lucide="check" style="width: 48px; height: 48px; stroke-width: 3;"></i>
+            </div>
+            <h3 class="modal-title">Inquiry Submitted!</h3>
+            <p class="modal-desc" id="success-message">
+                Thank you! Our animal nutrition specialists will contact you shortly.
+            </p>
+            <button class="btn btn-orange" style="min-width: 140px;" onclick="closeModal()">OK</button>
+        </div>
+    </div>
+
+    <!-- Form Submit JavaScript Handler -->
+    <script>
+        async function submitInquiry(event) {
+            event.preventDefault();
+            
+            const submitBtn = document.getElementById("submit-btn");
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<span>Submitting...</span>`;
+            
+            const form = document.getElementById("inquiry-form");
+            const formData = new FormData(form);
+            
+            try {
+                const response = await fetch("/api/inquiries", {
+                    method: "POST",
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok && result.success) {
+                    showToast("Inquiry submitted successfully!", "success");
+                    openModal();
+                    form.reset();
+                } else {
+                    showToast(result.message || "Something went wrong.", "error");
+                }
+            } catch (error) {
+                console.error("Submit error", error);
+                showToast("Network error. Please try again.", "error");
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnHtml;
+            }
+        }
+
+        function openModal() {
+            const modal = document.getElementById("success-modal-overlay");
+            modal.classList.add("active");
+            document.body.style.overflow = "hidden";
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("success-modal-overlay");
+            modal.classList.remove("active");
+            document.body.style.overflow = "auto";
+        }
+    </script>
+{% endblock %}
